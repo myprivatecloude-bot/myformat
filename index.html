@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>বাংলা ডকুমেন্ট অটো-ফিল স্টুডিও — ইউপিজমনি ফরম-৩</title>
+  <title>বাংলা ডকুমেন্ট অটো-ফিল স্টুডিও</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,6 +20,8 @@
     :root {
       --doc-font: 'Tiro Bangla', 'Noto Sans Bengali', serif;
       --wm-opacity: 0.28;
+      --primary-wm-opacity: 0.24;
+      --primary-wm-size: 89mm;
     }
 
     body {
@@ -145,9 +147,285 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
+    /* ========== TAB 4: EPI IMMUNIZATION CARD (CHILD) STYLES ========== */
+    .epi-sheet {
+      width: 280mm;
+      max-width: 100%;
+      background: #FFEE58;
+      color: #111111;
+      border: 1.5px solid #D4BC22;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.16);
+      margin: 0 auto 1.5rem auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-sizing: border-box;
+      font-family: var(--doc-font) !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .epi-sheet * {
+      font-family: var(--doc-font) !important;
+      box-sizing: border-box;
+    }
+
+    .epi-panel {
+      padding: 6mm 6.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: linear-gradient(180deg, #FFF176 0%, #FFEE58 100%);
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .epi-panel:first-child {
+      border-right: 1.5px dashed #9E8F1A;
+    }
+
+    .epi-banner {
+      background: #D91E18;
+      color: #FFFFFF;
+      text-align: center;
+      font-weight: 700;
+      padding: 4.5px 8px;
+      border-radius: 3px;
+      font-size: 13px;
+      line-height: 1.3;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .epi-alert-box {
+      background: #E52421;
+      color: #FFFFFF;
+      padding: 6px 8px;
+      border-radius: 3px;
+      font-size: 10.5px;
+      line-height: 1.38;
+      text-align: justify;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .epi-blue-pill {
+      background: #142F7A;
+      color: #FFFFFF;
+      text-align: center;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4.5px 16px;
+      border-radius: 9999px;
+      display: inline-block;
+      margin: 6px auto 0 auto;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .epi-disease-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+      background: #D91E18;
+      color: #FFFFFF;
+      font-size: 11px;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .epi-disease-table td {
+      border: 1px solid #FF8A80;
+      padding: 2.5px 5px;
+      vertical-align: middle;
+    }
+
+    .epi-chk {
+      width: 13px;
+      height: 13px;
+      background: #FFFFFF;
+      border: 1px solid #8E0E0A;
+      display: inline-block;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .epi-field-line {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      font-size: 11.5px;
+      margin-bottom: 5px;
+    }
+
+    .epi-dotted {
+      flex: 1;
+      border-bottom: 1px dotted #1A1A1A;
+      min-height: 15px;
+      padding: 0 3px;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .epi-due-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 10.5px;
+      line-height: 1.3;
+    }
+
+    .epi-due-table th,
+    .epi-due-table td {
+      border: 1px solid #1A1A1A;
+      padding: 4px 5px;
+      vertical-align: top;
+      background: #FFF176;
+    }
+
+    .epi-due-table th {
+      background: #FDD835;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .epi-track-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 10.5px;
+      text-align: center;
+    }
+
+    .epi-track-table th,
+    .epi-track-table td {
+      border: 1px solid #1A1A1A;
+      padding: 3px 3px;
+      vertical-align: middle;
+    }
+
+    .epi-track-table th {
+      background: #FDD835;
+      font-weight: 700;
+    }
+
+    .epi-cell-active {
+      background: #FFF176;
+      height: 13mm;
+      font-size: 9.5px;
+      line-height: 1.25;
+      color: #111111;
+      font-weight: 600;
+    }
+
+    .epi-cell-gray {
+      background: #B8B598 !important;
+      height: 13mm;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* ========== TAB 5: PRIMARY SCHOOL CERTIFICATE (প্রত্যয়নপত্র) STYLES ========== */
+    .primary-cert-sheet {
+      width: 297mm;
+      max-width: 100%;
+      min-height: 210mm;
+      background: #f5df9c;
+      padding: 9mm;
+      margin: 0 auto;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.16);
+      box-sizing: border-box;
+      position: relative;
+      font-family: var(--doc-font) !important;
+      color: #1c1917;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .primary-cert-sheet * {
+      font-family: var(--doc-font) !important;
+      box-sizing: border-box;
+    }
+
+    .primary-cert-inner {
+      border: 4px solid #9e6b43;
+      outline: 2px dashed #c49a6c;
+      outline-offset: -3px;
+      background-color: #fdf6e3;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.65) 0%, rgba(245, 223, 156, 0.18) 100%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(158, 107, 67, 0.03) 0px,
+          rgba(158, 107, 67, 0.03) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(158, 107, 67, 0.025) 0px,
+          rgba(158, 107, 67, 0.025) 1px,
+          transparent 1px,
+          transparent 10px
+        );
+      min-height: 192mm;
+      padding: 7mm 12mm 9mm 12mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .primary-wm-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 24mm;
+      pointer-events: none;
+      z-index: 1;
+      opacity: var(--primary-wm-opacity);
+      mix-blend-mode: multiply;
+    }
+
+    .primary-wm-layer img,
+    .primary-wm-layer svg {
+      width: var(--primary-wm-size);
+      max-width: 136mm;
+      height: auto;
+      max-height: 136mm;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .primary-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 174mm;
+    }
+
+    .primary-dotted {
+      display: inline-block;
+      border-bottom: 1.5px dotted #3a2e25;
+      min-height: 1.25em;
+      padding: 0 6px;
+      font-weight: 600;
+      color: #111111;
+      text-align: center;
+      line-height: 1.2;
+      vertical-align: bottom;
+    }
+
     /* Exact Print / PDF Styles */
     @page {
-      size: A4 portrait;
+      size: auto;
       margin: 0;
     }
 
@@ -179,10 +457,9 @@
 
       .a4-paper {
         box-shadow: none !important;
-        margin: 0 !important;
+        margin: 0 auto !important;
         width: 210mm !important;
         min-height: 297mm !important;
-        height: 297mm !important;
         padding: 12mm !important;
         font-family: var(--doc-font) !important;
         page-break-after: avoid;
@@ -190,6 +467,39 @@
 
       .a4-paper * {
         font-family: var(--doc-font) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .epi-sheet {
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        width: 280mm !important;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .epi-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .primary-cert-sheet {
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        width: 297mm !important;
+        min-height: 210mm !important;
+        padding: 9mm !important;
+        background: #f5df9c !important;
+        page-break-after: avoid;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .primary-cert-inner {
+        min-height: 192mm !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -281,20 +591,35 @@
       >
         ৩. কাস্টম ফরম্যাট (নিজের মতো)
       </button>
+      <button
+        type="button"
+        data-tab="epi"
+        class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer"
+      >
+        ৪. ইপিআই টিকাদান কার্ড (শিশু)
+      </button>
+      <button
+        type="button"
+        data-tab="primary"
+        class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer"
+      >
+        ৫. প্রাথমিক বিদ্যালয় প্রত্যয়নপত্র
+      </button>
     </div>
   </header>
 
   <!-- Main Workspace -->
-  <main class="print-container flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 p-4">
+  <main class="print-container flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-    <!-- Left Sidebar Editor (Hidden in Print) -->
-    <section class="no-print lg:col-span-4 bg-white border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-5 h-fit lg:max-h-[calc(100vh-170px)] lg:overflow-y-auto">
+    <!-- Left Sidebar: Controls & Auto-fill Forms (Hidden in Print) -->
+    <section class="no-print lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 h-fit max-h-[82vh] overflow-y-auto">
+
       <!-- Tab 1 Controls: Birth Certificate -->
       <div id="panel-birth" class="tab-panel space-y-4">
         <div class="flex items-start justify-between gap-2">
           <div>
             <h2 class="text-base font-bold text-slate-900">জন্ম সনদ লেআউট (ফরম-৩)</h2>
-            <p class="text-xs text-slate-500">লিখার সাথে সাথে ডানপাশে A4 পেজ আপডেট হবে</p>
+            <p class="text-xs text-slate-500">সাদা ফরম-৩ লেআউটে সরাসরি তথ্য বসিয়ে প্রিন্ট করুন</p>
           </div>
           <div class="flex gap-1.5">
             <button id="btnSample" type="button" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg cursor-pointer">স্যাম্পল ডাটা</button>
@@ -501,12 +826,389 @@
 উপরের ফন্ট ড্রপডাউন থেকে ফন্ট পরিবর্তন করলে সরাসরি প্রিভিউ এবং প্রিন্ট/PDF উভয়েই ফন্ট পরিবর্তন হবে।</textarea>
         </div>
       </div>
+
+      <!-- Tab 4 Controls: EPI Immunization Card (Child) -->
+      <div id="panel-epi" class="tab-panel hidden space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">ইপিআই টিকাদান কার্ড (শিশু)</h2>
+            <p class="text-xs text-slate-500">সামনের ও পেছনের দিক — ২ প্যানেল ফোল্ডেবল কার্ড</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="btnEpiSample" type="button" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg cursor-pointer">স্যাম্পল ডাটা</button>
+            <button id="btnEpiReset" type="button" class="text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-1.5 rounded-lg cursor-pointer">রিসেট</button>
+          </div>
+        </div>
+
+        <!-- Front / Back / Both Toggle -->
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+          <div class="text-xs font-semibold text-amber-900 mb-2">প্রিভিউ ও প্রিন্ট ভিউ নির্বাচন করুন:</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-epi-view="both" class="epi-view-btn bg-blue-600 text-white text-xs font-semibold py-1.5 rounded-lg cursor-pointer">উভয় দিক</button>
+            <button type="button" data-epi-view="front" class="epi-view-btn bg-white text-slate-700 border border-slate-300 text-xs font-semibold py-1.5 rounded-lg cursor-pointer">সামনের দিক</button>
+            <button type="button" data-epi-view="back" class="epi-view-btn bg-white text-slate-700 border border-slate-300 text-xs font-semibold py-1.5 rounded-lg cursor-pointer">পেছনের দিক</button>
+          </div>
+        </div>
+
+        <!-- Optional Custom Logo Uploads for EPI Card -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-700">লোগো আপলোড করুন (বিকল্প)</span>
+            <button id="btnEpiLogoReset" type="button" class="text-[10.5px] font-semibold text-rose-600 hover:underline shrink-0 cursor-pointer">ডিফল্ট লোগো</button>
+          </div>
+          <div>
+            <label for="epiLogoUpload" class="block text-[10.5px] font-medium text-slate-600 mb-0.5">১. সরকারি লোগো (উপরে - <code>bd_logo.png</code>)</label>
+            <input
+              id="epiLogoUpload"
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+              class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"
+            />
+          </div>
+          <div>
+            <label for="dghsLogoUpload" class="block text-[10.5px] font-medium text-slate-600 mb-0.5">২. স্বাস্থ্য অধিদপ্তর লোগো (নিচে বামে - <code>dghs_logo.png</code>)</label>
+            <input
+              id="dghsLogoUpload"
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+              class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer"
+            />
+          </div>
+          <div>
+            <label for="epiFooterLogoUpload" class="block text-[10.5px] font-medium text-slate-600 mb-0.5">৩. ইপিআই লোগো (নিচে ডানে - <code>epi_logo.png</code>)</label>
+            <input
+              id="epiFooterLogoUpload"
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+              class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <!-- EPI Auto-Fill Fields -->
+        <div class="space-y-3" id="epiFormFields">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">রেজিস্ট্রেশন নম্বর</label>
+              <input data-epi-bind="regNo" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">রেজিস্ট্রেশনের তারিখ</label>
+              <input data-epi-bind="regDate" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">শিশুর নাম</label>
+              <input data-epi-bind="childName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ছেলে/মেয়ে</label>
+              <input data-epi-bind="childGender" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">জন্ম দিন</label>
+              <input data-epi-bind="dobDay" type="text" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">জন্ম মাস</label>
+              <input data-epi-bind="dobMonth" type="text" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">জন্ম বছর</label>
+              <input data-epi-bind="dobYear" type="text" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">জন্ম নিবন্ধন নম্বর</label>
+            <input data-epi-bind="brn" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">মাতার নাম</label>
+              <input data-epi-bind="motherName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">পিতার নাম</label>
+              <input data-epi-bind="fatherName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">বাড়ি/জিআর/হোল্ডিং নম্বর</label>
+              <input data-epi-bind="houseNo" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">গ্রাম/মহল্লা/পাড়া</label>
+              <input data-epi-bind="village" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">উপজেলা/পৌরসভা/সিটি কর্পোরেশন</label>
+            <input data-epi-bind="upazila" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">জেলা/সিসি</label>
+              <input data-epi-bind="district" type="text" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ইউনিয়ন/জোন</label>
+              <input data-epi-bind="unionZone" type="text" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ওয়ার্ড নম্বর</label>
+              <input data-epi-bind="wardNo" type="text" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">কেন্দ্রের নাম</label>
+              <input data-epi-bind="centerName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">সাব-ব্লক</label>
+              <input data-epi-bind="subBlock" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">স্বাস্থ্য সহকারী/টিকাদানকর্মী</label>
+              <input data-epi-bind="workerName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">মোবাইল নম্বর</label>
+              <input data-epi-bind="workerMobile" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200">
+            <h3 class="text-xs font-bold text-slate-800 mb-2">পেছনের দিক: টিকা পাওয়ার তারিখ (১ম–৫ম বার)</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <input data-epi-bind="due1" placeholder="১ম বার তারিখ" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              <input data-epi-bind="due2" placeholder="২য় বার তারিখ" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              <input data-epi-bind="due3" placeholder="৩য় বার তারিখ" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              <input data-epi-bind="due4" placeholder="৪র্থ বার তারিখ" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              <input data-epi-bind="due5" placeholder="৫ম বার তারিখ" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs col-span-2" />
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200">
+            <h3 class="text-xs font-bold text-slate-800 mb-2">পেছনের দিক: প্রদানের তারিখ ও কর্মীর স্বাক্ষর</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <input data-epi-bind="given1" placeholder="১ম বার (তারিখ/স্বাক্ষর)" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              <input data-epi-bind="given2" placeholder="২য় বার (তারিখ/স্বাক্ষর)" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              <input data-epi-bind="given3" placeholder="৩য় বার (তারিখ/স্বাক্ষর)" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              <input data-epi-bind="given4" placeholder="৪র্থ বার (তারিখ/স্বাক্ষর)" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              <input data-epi-bind="given5" placeholder="৫ম বার (তারিখ/স্বাক্ষর)" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs col-span-2" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5 Controls: Primary School Certificate -->
+      <div id="panel-primary" class="tab-panel hidden space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">প্রাথমিক বিদ্যালয় প্রত্যয়নপত্র</h2>
+            <p class="text-xs text-slate-500">ল্যান্ডস্কেপ সার্টিফিকেট ফরম্যাটে তথ্য বসিয়ে প্রিন্ট করুন</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="btnPrimarySample" type="button" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg cursor-pointer">স্যাম্পল ডাটা</button>
+            <button id="btnPrimaryReset" type="button" class="text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 px-3 py-1.5 rounded-lg cursor-pointer">রিসেট</button>
+          </div>
+        </div>
+
+        <!-- Optional Top Logo Upload -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-700">সরকারি লোগো আপলোড করুন (বিকল্প)</span>
+            <button id="btnPrimaryLogoReset" type="button" class="text-[10.5px] font-semibold text-rose-600 hover:underline shrink-0 cursor-pointer">ডিফল্ট লোগো</button>
+          </div>
+          <input
+            id="primaryLogoUpload"
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/svg+xml"
+            class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-amber-50 file:text-amber-800 hover:file:bg-amber-100 cursor-pointer"
+          />
+        </div>
+
+        <!-- Watermark Controls (Opacity + Size + Upload) -->
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-2 text-xs font-semibold text-amber-900 cursor-pointer">
+              <input id="primaryWmToggle" type="checkbox" checked class="w-4 h-4 accent-amber-700 rounded" />
+              অধিদপ্তর ওয়াটারমার্ক দেখান
+            </label>
+            <span id="primaryWmValueLabel" class="text-xs font-bold text-amber-800">24%</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] text-amber-800">হালকা</span>
+            <input id="primaryWmOpacity" type="range" min="0" max="60" value="24" class="w-full accent-amber-700 cursor-pointer" />
+            <span class="text-[11px] text-amber-800">গাঢ়</span>
+          </div>
+
+          <div class="pt-1.5 border-t border-amber-200/80 space-y-1">
+            <div class="flex items-center justify-between">
+              <label for="primaryWmSize" class="text-[11px] font-semibold text-amber-900">আকার / Size</label>
+              <span id="primaryWmSizeLabel" class="text-[11px] font-bold text-amber-800">85% (89mm)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-amber-800">40%</span>
+              <input id="primaryWmSize" type="range" min="40" max="130" value="85" class="w-full accent-amber-700 cursor-pointer" />
+              <span class="text-[11px] text-amber-800">130%</span>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-amber-200/80 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="primaryWmUpload" class="text-[11px] font-semibold text-amber-900">ওয়াটারমার্ক ছবি আপলোড করুন (বিকল্প)</label>
+              <button id="btnPrimaryWmReset" type="button" class="text-[10.5px] font-semibold text-rose-600 hover:underline shrink-0 cursor-pointer">ডিফল্ট SVG</button>
+            </div>
+            <input
+              id="primaryWmUpload"
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+              class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-amber-100 file:text-amber-900 hover:file:bg-amber-200 cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <!-- Auto-Fill Fields -->
+        <div class="space-y-3" id="primaryFormFields">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">সরকার লাইন</label>
+            <input data-primary-bind="govLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">মন্ত্রণালয়</label>
+            <input data-primary-bind="ministryLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">অধিদপ্তর</label>
+            <input data-primary-bind="directorateLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">বিদ্যালয়ের নাম ও ঠিকানা</label>
+            <input data-primary-bind="schoolName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">প্রতিষ্ঠার সন</label>
+              <input data-primary-bind="estYear" type="text" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">তারিখ</label>
+              <input data-primary-bind="certDate" type="text" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">সিরিয়াল নং</label>
+              <input data-primary-bind="serialNo" type="text" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">শিরোনাম</label>
+            <input data-primary-bind="certTitle" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম</label>
+            <input data-primary-bind="studentName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">পিতার নাম</label>
+              <input data-primary-bind="fatherName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">মাতার নাম</label>
+              <input data-primary-bind="motherName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">জন্ম তারিখ</label>
+              <input data-primary-bind="dob" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">রোল নং</label>
+              <input data-primary-bind="rollNo" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">শিক্ষাবর্ষ</label>
+              <input data-primary-bind="academicYear" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">শ্রেণি</label>
+              <input data-primary-bind="className" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">মূল্যায়ন লাইন</label>
+            <input data-primary-bind="evalLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">শুভকামনা লাইন</label>
+            <input data-primary-bind="wishLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">উত্তীর্ণ লাইন</label>
+            <input data-primary-bind="promoLine" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-200">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">বাম স্বাক্ষর শিরোনাম</label>
+              <input data-primary-bind="leftSigTitle" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">বাম পদবি</label>
+              <input data-primary-bind="leftSigRole" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ডান স্বাক্ষর শিরোনাম</label>
+              <input data-primary-bind="rightSigTitle" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ডান পদবি</label>
+              <input data-primary-bind="rightSigRole" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">মাঝের সীল লেবেল</label>
+            <input data-primary-bind="sealLabel" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Right Preview Area -->
     <section class="lg:col-span-8 flex flex-col">
       <div class="preview-scroll flex-1">
-        <!-- A4 Page Wrapper (Target for Print & Word Export) -->
+        <!-- Page Wrapper (Target for Print & Word Export) -->
         <div id="printableArea" class="a4-paper">
 
           <!-- ========== TAB 1: BIRTH CERTIFICATE ========== -->
@@ -518,9 +1220,8 @@
                   id="watermarkImg"
                   src="watermark.png"
                   alt="Guilloche Watermark"
-                  onerror="this.style.display='none'; document.getElementById('watermarkSvgFallback').style.display='block';"
+                  onerror="this.style.display='none'; var fb=document.getElementById('watermarkSvgFallback'); if(fb) fb.style.display='block';"
                 />
-                <!-- High-precision SVG Guilloche Rosette Fallback -->
                 <svg
                   id="watermarkSvgFallback"
                   style="display: none;"
@@ -535,14 +1236,11 @@
 
             <!-- Main Bordered Content -->
             <div class="cert-outer-border">
-              <!-- Top Section -->
               <div>
-                <!-- Form Code (Top Right) -->
                 <div class="text-right text-[13px] mb-1">
                   <span data-out="formCode"></span>
                 </div>
 
-                <!-- Header Titles -->
                 <div class="text-center leading-snug mb-6">
                   <div class="text-[28px] font-bold tracking-wide" data-out="topTitle"></div>
                   <div class="text-[19px] font-semibold mt-0.5" data-out="officeName"></div>
@@ -553,30 +1251,25 @@
                   <div class="text-[12.5px]" data-out="subLine"></div>
                 </div>
 
-                <!-- Registration Book No -->
                 <div class="text-[15px] mb-4 flex items-center">
                   <span>নিবন্ধন বহি নং</span>
                   <span class="reg-book-box" data-out="bookNo"></span>
                 </div>
 
-                <!-- Registration Date & Issue Date -->
                 <div class="flex justify-between items-center text-[15px] mb-5">
                   <div>নিবন্ধনের তারিখ: <span data-out="regDate"></span></div>
                   <div class="pr-8">সনদ ইস্যুর তারিখ: <span data-out="issueDate"></span></div>
                 </div>
 
-                <!-- 17-Digit Birth Registration Number -->
                 <div class="flex flex-wrap items-center gap-2 text-[15px] mb-6">
                   <span>জন্ম নিবন্ধন নম্বর:*</span>
                   <div id="brnBoxes" class="digit-boxes"></div>
                 </div>
 
-                <!-- Name -->
                 <div class="text-[15.5px] mb-5">
                   <span>নাম: </span><span class="font-semibold" data-out="personName"></span>
                 </div>
 
-                <!-- DOB & Gender -->
                 <div class="flex justify-between items-start text-[15.5px] mb-5">
                   <div>
                     <div>জন্ম তারিখ: <span data-out="dob"></span></div>
@@ -587,32 +1280,27 @@
                   </div>
                 </div>
 
-                <!-- Place of Birth -->
                 <div class="flex text-[15.5px] mb-6">
                   <div class="w-[21mm] shrink-0">জন্ম স্থান:</div>
                   <div class="whitespace-pre-line leading-relaxed" data-out="birthPlace"></div>
                 </div>
 
-                <!-- Father's Name & Nationality -->
                 <div class="flex justify-between items-center text-[15.5px] mb-5">
                   <div>পিতার নাম: <span data-out="fatherName"></span></div>
                   <div class="w-[38%]">জাতীয়তা: <span data-out="fatherNationality"></span></div>
                 </div>
 
-                <!-- Mother's Name & Nationality -->
                 <div class="flex justify-between items-center text-[15.5px] mb-6">
                   <div>মাতার নাম: <span data-out="motherName"></span></div>
                   <div class="w-[38%]">জাতীয়তা: <span data-out="motherNationality"></span></div>
                 </div>
 
-                <!-- Permanent Address -->
                 <div class="flex text-[15.5px] mb-10">
                   <div class="w-[26mm] shrink-0">স্থায়ী ঠিকানা:</div>
                   <div class="whitespace-pre-line leading-relaxed" data-out="permanentAddress"></div>
                 </div>
               </div>
 
-              <!-- Bottom Section: Signatures, Seal & Footnote -->
               <div>
                 <div class="flex justify-between items-center text-[14.5px] pt-16 pb-16 px-2">
                   <div data-out="leftSig"></div>
@@ -638,16 +1326,655 @@
               <div id="outAppBody" class="whitespace-pre-line text-justify"></div>
             </div>
             <div class="pt-16 text-[16px]">
-              <div>বিনীত নিবেদক,</div>
-              <div class="h-12"></div>
-              <div id="outAppFrom" class="whitespace-pre-line font-semibold"></div>
+              <div class="font-semibold mb-1">বিনীত নিবেদক,</div>
+              <div id="outAppFrom" class="whitespace-pre-line"></div>
             </div>
           </div>
 
-          <!-- ========== TAB 3: CUSTOM DOCUMENT ========== -->
-          <div id="doc-custom" class="doc-view hidden min-h-[270mm] p-4">
-            <h2 id="outCustomTitle" class="text-[24px] font-bold text-center border-b border-slate-400 pb-3 mb-6"></h2>
+          <!-- ========== TAB 3: CUSTOM ========== -->
+          <div id="doc-custom" class="doc-view hidden min-h-[270mm] p-4 space-y-6">
+            <h2 id="outCustomTitle" class="text-2xl font-bold text-center border-b border-slate-300 pb-3"></h2>
             <div id="outCustomBody" class="text-[16px] leading-relaxed whitespace-pre-line text-justify"></div>
+          </div>
+
+          <!-- ========== TAB 4: EPI IMMUNIZATION CARD (CHILD) ========== -->
+          <div id="doc-epi" class="doc-view hidden">
+            <!-- FRONT SIDE -->
+            <div id="epi-front-sheet" class="epi-sheet">
+              <!-- FRONT LEFT PANEL -->
+              <div class="epi-panel">
+                <div>
+                  <div class="epi-banner">ইপিআই কর্মসূচিতে শিশুদের টিকা দ্বারা প্রতিরোধযোগ্য রোগসমূহ</div>
+                  <table class="epi-disease-table">
+                    <tbody>
+                      <tr>
+                        <td><div class="flex items-center"><span>১। যক্ষ্মা</span><span class="epi-chk"></span></div></td>
+                        <td><div class="flex items-center"><span>২। পোলিও</span><span class="epi-chk"></span></div></td>
+                        <td><div class="flex items-center"><span>৩। ডিপথেরিয়া</span><span class="epi-chk"></span></div></td>
+                      </tr>
+                      <tr>
+                        <td><div class="flex items-center"><span>৪। হুপিং কাশি</span><span class="epi-chk"></span></div></td>
+                        <td><div class="flex items-center"><span>৫। ধনুষ্টংকার</span><span class="epi-chk"></span></div></td>
+                        <td><div class="flex items-center"><span>৬। হেপাটাইটিস-বি</span><span class="epi-chk"></span></div></td>
+                      </tr>
+                      <tr>
+                        <td colspan="2"><div class="flex items-center"><span>৭। হিমোফাইলাস ইনফ্লুয়েঞ্জা-বি জনিত রোগ</span><span class="epi-chk"></span></div></td>
+                        <td><div class="flex items-center"><span>৮। হাম</span><span class="epi-chk"></span></div></td>
+                      </tr>
+                      <tr>
+                        <td colspan="2"><div class="flex items-center"><span>৯। নিউমোকক্কাল জনিত নিউমোনিয়া</span><span class="epi-chk"></span></div></td>
+                        <td><div class="flex items-center"><span>১০। রুবেলা</span><span class="epi-chk"></span></div></td>
+                      </tr>
+                      <tr>
+                        <td colspan="3"><div class="flex items-center"><span>১১। টাইফয়েড জ্বর</span><span class="epi-chk"></span></div></td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <ol class="list-decimal pl-4 mt-2.5 space-y-1 text-[10.5px] leading-snug text-slate-900 text-justify">
+                    <li>সময়সূচি অনুযায়ী সবগুলো টিকা নিলে আপনার শিশু উপরে বর্ণিত মারাত্মক সংক্রামক রোগসমূহ হতে রক্ষা পাবে।</li>
+                    <li>সময়সূচি অনুযায়ী টিকা না নিলে আপনার শিশুর মারাত্মক সংক্রামক রোগসমূহের বিরুদ্ধে রোগ প্রতিরোধ ক্ষমতা তৈরি হবে না।</li>
+                    <li>বিসিজি টিকার নির্দিষ্ট ডোজটি জন্মের পর পরই দেয়া যায়। টিকা দেয়ার পর বিসিজি টিকার স্থানে (বাম বাহুতে) স্বাভাবিকভাবে দাগ/ক্ষত/দানা হতে পারে এতে ভয়ের কিছু নাই। দাগ/ক্ষত/দানা না হলে, পেন্টাভ্যালেন্ট ৩য় ডোজের সময় পুনরায় বিসিজি টিকা দিতে হবে।</li>
+                    <li>শিশুকে আইপিভি টিকার দুই ডোজ টিকা; ১ম ডোজ ৬ সপ্তাহ/৪২দিন হলে, ২য় ডোজ ১৪ সপ্তাহ বয়সে দিতে হবে।</li>
+                    <li>শিশুর বয়স ৬ সপ্তাহ/৪২ দিন হলে পেন্টাভ্যালেন্ট (ডিপিটি; হেপাটাইটিস-বি; হিব), ওপিভি এবং পিসিভি টিকার ১ম ডোজ দিতে হবে। তারপর ক্রমান্বয়ে ৪ সপ্তাহ/২৮ দিনের ব্যবধানে এ সকল টিকার ২য় এবং ৩য় ডোজ দিতে হবে।</li>
+                    <li>৯ মাস/২৭০ দিন পূর্ণ হলেই শিশুকে ১ ডোজ এমআর ও টাইফয়েড টিকা এবং ১৫ মাস বয়স পূর্ণ হলেই ২য় ডোজ এমআর (হাম ও রুবেলা) টিকা দিতে হবে।</li>
+                    <li>অসুস্থ শিশুকে সাময়িকভাবে টিকা দেয়া যাবে না। তবে শিশু সুস্থ হওয়ার সাথে সাথে টিকা দিতে হবে এবং সময়সূচি অনুযায়ী সকল টিকা নেয়া শেষ করতে হবে।</li>
+                    <li>টিকা দিলে সামান্য জ্বর, টিকার স্থানে ব্যথা এবং সাময়িকভাবে টিকা দেয়ার স্থান শক্ত হয়ে যেতে পারে, এতে ভয়ের কিছু নাই।</li>
+                  </ol>
+                </div>
+
+                <!-- Footer Box with Side-by-Side DGHS & EPI Logos -->
+                <div class="mt-3 bg-[#FFF9C4] border border-[#D4BC22] rounded px-2.5 py-1.5 flex items-center justify-between gap-2">
+                  <!-- Left Logo: DGHS -->
+                  <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                    <img
+                      id="dghsLogoImg"
+                      src="dghs_logo.png"
+                      alt="স্বাস্থ্য অধিদপ্তর লোগো"
+                      class="w-full h-full object-contain"
+                      onerror="this.style.display='none'; var fb=document.getElementById('dghsLogoSvgFallback'); if(fb) fb.style.display='block';"
+                    />
+                    <svg
+                      id="dghsLogoSvgFallback"
+                      style="display: none;"
+                      viewBox="0 0 120 120"
+                      class="w-full h-full"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-label="স্বাস্থ্য অধিদপ্তর"
+                    >
+                      <circle cx="60" cy="60" r="57" fill="#006A4E" />
+                      <circle cx="60" cy="60" r="51" fill="#FFFFFF" />
+                      <circle cx="60" cy="60" r="47" fill="none" stroke="#006A4E" stroke-width="2" />
+                      <circle cx="60" cy="60" r="31" fill="#FFFFFF" stroke="#D91E18" stroke-width="2.5" />
+                      <rect x="54" y="38" width="12" height="44" rx="2" fill="#006A4E" />
+                      <rect x="38" y="54" width="44" height="12" rx="2" fill="#006A4E" />
+                      <circle cx="60" cy="60" r="6" fill="#D91E18" />
+                      <text x="60" y="23" text-anchor="middle" fill="#006A4E" font-size="11" font-weight="700" font-family="'Hind Siliguri', sans-serif">DGHS</text>
+                      <text x="60" y="103" text-anchor="middle" fill="#D91E18" font-size="9.5" font-weight="700" font-family="'Hind Siliguri', sans-serif">বাংলাদেশ</text>
+                    </svg>
+                  </div>
+
+                  <div class="text-center text-[9.5px] leading-tight font-semibold text-slate-900">
+                    <div class="font-bold">সম্প্রসারিত টিকাদান কর্মসূচি (ইপিআই)</div>
+                    <div>স্বাস্থ্য অধিদপ্তর, স্বাস্থ্য সেবা বিভাগ</div>
+                    <div>স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়</div>
+                  </div>
+
+                  <!-- Right Logo: EPI -->
+                  <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                    <img
+                      id="epiFooterLogoImg"
+                      src="epi_logo.png"
+                      alt="ইপিআই লোগো"
+                      class="w-full h-full object-contain"
+                      onerror="this.style.display='none'; var fb=document.getElementById('epiFooterLogoSvgFallback'); if(fb) fb.style.display='block';"
+                    />
+                    <svg
+                      id="epiFooterLogoSvgFallback"
+                      style="display: none;"
+                      viewBox="0 0 120 120"
+                      class="w-full h-full"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-label="ইপিআই শিশু টিকাদান লোগো"
+                    >
+                      <circle cx="60" cy="60" r="57" fill="#142F7A" />
+                      <circle cx="60" cy="60" r="51" fill="#FFEE58" />
+                      <circle cx="60" cy="60" r="46" fill="none" stroke="#006A4E" stroke-width="2.5" />
+                      <circle cx="60" cy="60" r="30" fill="#1976D2" />
+                      <circle cx="52" cy="52" r="7" fill="#FFFFFF" />
+                      <path d="M40,78 C42,64 62,64 64,78 Z" fill="#FFFFFF" />
+                      <circle cx="68" cy="58" r="5" fill="#FFEE58" />
+                      <path d="M60,78 C62,68 74,68 76,78 Z" fill="#FFEE58" />
+                      <text x="60" y="24" text-anchor="middle" fill="#142F7A" font-size="11" font-weight="700" font-family="'Hind Siliguri', sans-serif">EPI</text>
+                      <text x="60" y="102" text-anchor="middle" fill="#006A4E" font-size="8.5" font-weight="700" font-family="'Hind Siliguri', sans-serif">শিশু টিকাদান</text>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FRONT RIGHT PANEL -->
+              <div class="epi-panel">
+                <div>
+                  <div class="flex flex-col items-center mb-1.5">
+                    <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-sm overflow-hidden">
+                      <img
+                        id="epiLogoImg"
+                        src="bd_logo.png"
+                        alt="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার লোগো"
+                        class="w-full h-full object-contain"
+                        onerror="this.style.display='none'; var fb=document.getElementById('epiLogoSvgFallback'); if(fb) fb.style.display='block';"
+                      />
+                      <svg
+                        id="epiLogoSvgFallback"
+                        style="display: none;"
+                        viewBox="0 0 200 200"
+                        class="w-full h-full"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-label="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার"
+                      >
+                        <defs>
+                          <path id="bdTopArc" d="M 31,100 A 69,69 0 1,1 169,100" />
+                          <path id="bdBottomArc" d="M 169,100 A 69,69 0 1,1 31,100" />
+                        </defs>
+                        <circle cx="100" cy="100" r="97" fill="#D91E18" />
+                        <circle cx="100" cy="100" r="90" fill="#FFFFFF" />
+                        <circle cx="100" cy="100" r="85" fill="none" stroke="#006A4E" stroke-width="2.5" />
+                        <circle cx="100" cy="100" r="57" fill="none" stroke="#006A4E" stroke-width="2.5" />
+                        <circle cx="100" cy="100" r="54" fill="#D91E18" />
+                        <text fill="#006A4E" font-size="14.5" font-weight="700" font-family="'Hind Siliguri', 'Noto Sans Bengali', sans-serif">
+                          <textPath href="#bdTopArc" startOffset="50%" text-anchor="middle">গণপ্রজাতন্ত্রী বাংলাদেশ</textPath>
+                        </text>
+                        <text fill="#006A4E" font-size="15.5" font-weight="700" font-family="'Hind Siliguri', 'Noto Sans Bengali', sans-serif">
+                          <textPath href="#bdBottomArc" startOffset="50%" text-anchor="middle">সরকার</textPath>
+                        </text>
+                        <g fill="#D91E18">
+                          <polygon points="24,91 26.2,97.2 32.8,97.2 27.5,101 29.5,107.2 24,103.5 18.5,107.2 20.5,101 15.2,97.2 21.8,97.2" />
+                          <polygon points="176,91 178.2,97.2 184.8,97.2 179.5,101 181.5,107.2 176,103.5 170.5,107.2 172.5,101 167.2,97.2 173.8,97.2" />
+                        </g>
+                        <path
+                          fill="#F9D234"
+                          stroke="#B8860B"
+                          stroke-width="1"
+                          stroke-linejoin="round"
+                          d="M 88,63 L 93,65 L 97,71 L 103,72 L 108,77 L 116,78 L 122,82 L 120,89 L 115,93 L 118,100 L 122,107 L 128,113 L 129,122 L 125,131 L 121,138 L 117,136 L 116,126 L 111,119 L 105,123 L 101,131 L 96,133 L 92,127 L 86,131 L 82,126 L 83,118 L 78,112 L 74,105 L 77,98 L 75,90 L 79,83 L 84,78 L 83,70 Z"
+                        />
+                      </svg>
+                    </div>
+                    <h3 class="text-[19px] font-bold text-slate-900 mt-1">ইপিআই টিকাদান কার্ড (শিশু)</h3>
+                  </div>
+
+                  <div class="epi-banner mb-2.5">টিকাদান সময়সূচি অনুযায়ী সবগুলো টিকা দেয়া শেষ করুন</div>
+
+                  <div class="epi-field-line">
+                    <span>রেজিস্ট্রেশন নম্বর:</span><span class="epi-dotted" data-epi-out="regNo"></span>
+                    <span>রেজিস্ট্রেশনের তারিখ:</span><span class="epi-dotted" data-epi-out="regDate"></span>
+                  </div>
+                  <div class="epi-field-line">
+                    <span>নাম:</span><span class="epi-dotted" data-epi-out="childName"></span>
+                    <span>ছেলে/মেয়ে:</span><span class="epi-dotted max-w-[26mm]" data-epi-out="childGender"></span>
+                  </div>
+                  <div class="epi-field-line">
+                    <span>জন্ম তারিখ (খ্রিস্টাব্দ):</span><span class="epi-dotted"></span>
+                    <span>দিন</span><span class="epi-dotted max-w-[14mm] text-center" data-epi-out="dobDay"></span>
+                    <span>মাস</span><span class="epi-dotted max-w-[14mm] text-center" data-epi-out="dobMonth"></span>
+                    <span>বছর</span><span class="epi-dotted max-w-[18mm] text-center" data-epi-out="dobYear"></span>
+                  </div>
+                  <div class="epi-field-line">
+                    <span>জন্ম নিবন্ধন নম্বর:</span><span class="epi-dotted" data-epi-out="brn"></span>
+                  </div>
+                  <div class="epi-field-line">
+                    <span>মাতার নাম:</span><span class="epi-dotted" data-epi-out="motherName"></span>
+                  </div>
+                  <div class="epi-field-line">
+                    <span>পিতার নাম:</span><span class="epi-dotted" data-epi-out="fatherName"></span>
+                  </div>
+                  <div class="epi-field-line">
+                    <span>বাড়ি/জিআর/হোল্ডিং নম্বর:</span><span class="epi-dotted" data-epi-out="houseNo"></span>
+                    <span>গ্রাম/মহল্লা/পাড়া:</span><span class="epi-dotted" data-epi-out="village"></span>
+                  </div>
+                  <div class="epi-field-line">
+                    <span>উপজেলা/পৌরসভা/সিটি কর্পোরেশন:</span><span class="epi-dotted" data-epi-out="upazila"></span>
+                  </div>
+                  <div class="epi-field-line">
+                    <span>জেলা/সিসি:</span><span class="epi-dotted" data-epi-out="district"></span>
+                    <span>ইউনিয়ন/জোন:</span><span class="epi-dotted" data-epi-out="unionZone"></span>
+                    <span>ওয়ার্ড নম্বর:</span><span class="epi-dotted max-w-[14mm]" data-epi-out="wardNo"></span>
+                  </div>
+                  <div class="epi-field-line">
+                    <span>কেন্দ্রের নাম:</span><span class="epi-dotted" data-epi-out="centerName"></span>
+                    <span>সাব-ব্লক:</span><span class="epi-dotted max-w-[20mm]" data-epi-out="subBlock"></span>
+                  </div>
+
+                  <div class="text-[11px] font-bold text-slate-900 mt-1.5 mb-1">স্বাস্থ্য সহকারী/টিকাদানকর্মীর:</div>
+                  <div class="epi-field-line">
+                    <span>নাম:</span><span class="epi-dotted" data-epi-out="workerName"></span>
+                    <span>মোবাইল নম্বর:</span><span class="epi-dotted" data-epi-out="workerMobile"></span>
+                  </div>
+                </div>
+
+                <div class="mt-2 text-center">
+                  <div class="epi-alert-box">
+                    আপনার এলাকায় জন্মের ২৮ দিনের মধ্যে কোন শিশুর মৃত্যু হলে; যে কোন বয়সের কারো জ্বর ও শরীরে লালচে দানা দেখা দিলে; ১৫ বছরের কম বয়সের কোন শিশুর এক বা একাধিক হাত অথবা পা হঠাৎ থলথলে অবশ হলে অথবা ১ বছরের কম বয়সী কোন শিশুর জন্মগত ভাবে হৃদরোগ, কানে না শোনা, চোখে ছানি ইত্যাদি থাকলে সাথে সাথে নিকটস্থ স্বাস্থ্য কেন্দ্রে নিয়ে যান অথবা স্বাস্থ্যকর্মীকে খবর দিন।
+                  </div>
+                  <div class="epi-blue-pill">ইপিআই এর সকল টিকা এবং কার্ড বিনামূল্যে প্রদান করা হয়।</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK SIDE -->
+            <div id="epi-back-sheet" class="epi-sheet">
+              <div class="epi-panel">
+                <div>
+                  <div class="epi-banner">প্রতিটি শিশুর রয়েছে সবগুলো টিকা পাওয়ার অধিকার</div>
+                  <table class="epi-due-table">
+                    <thead>
+                      <tr>
+                        <th style="width: 72%;">ডোজ অনুযায়ী শিশুকে টিকাদান কেন্দ্রে আনতে হবে</th>
+                        <th style="width: 28%;">টিকা পাওয়ার তারিখ</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td colspan="2" class="text-[9.5px]">
+                          রেজিস্ট্রেশনের সময় শিশুর জন্ম তারিখ অনুযায়ী ১ নম্বর ঘরে পেন্টাভ্যালেন্ট-১/পিসিভি-১, ৪ নম্বর ঘরে টাইফয়েড/এমআর-১ এবং ৫ নম্বর ঘরে এমআর-২ ডোজ টিকা পাওয়ার তারিখ “টিকার ক্যালেন্ডার” অনুসারে লিখে দিবেন।
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><b>১। ১ম বার :</b> বিসিজি, পেন্টা-১, ওপিভি-১, পিসিভি-১ এবং আইপিভি-১ টিকা পাওয়ার তারিখ (“টিকার ক্যালেন্ডার” থেকে)</td>
+                        <td class="text-center font-bold align-middle" data-epi-out="due1"></td>
+                      </tr>
+                      <tr>
+                        <td><b>২। ২য় বার :</b> পেন্টা-২ ওপিভি-২, এবং পিসিভি-২, টিকা পাওয়ার তারিখ (সেশন প্ল্যান থেকে)।</td>
+                        <td class="text-center font-bold align-middle" data-epi-out="due2"></td>
+                      </tr>
+                      <tr>
+                        <td><b>৩। ৩য় বার :</b> পেন্টা-৩, ওপিভি-৩, পিসিভি-৩ এবং আইপিভি-২ টিকা পাওয়ার তারিখ (সেশন প্ল্যান থেকে)।</td>
+                        <td class="text-center font-bold align-middle" data-epi-out="due3"></td>
+                      </tr>
+                      <tr>
+                        <td><b>৪। ৪র্থ বার :</b> এমআর ১ম ডোজ এবং টিসিভি টিকা পাওয়ার তারিখ (“টিকার ক্যালেন্ডার” থেকে)।</td>
+                        <td class="text-center font-bold align-middle" data-epi-out="due4"></td>
+                      </tr>
+                      <tr>
+                        <td><b>৫। ৫ম বার :</b> এমআর ২য় ডোজ টিকা পাওয়ার তারিখ (“টিকার ক্যালেন্ডার” থেকে)।</td>
+                        <td class="text-center font-bold align-middle" data-epi-out="due5"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <p class="text-[10px] mt-2 leading-snug text-justify">
+                    ২নং ঘরে ১ম ডোজ টিকা প্রদানের পর সেশন প্ল্যান অনুযায়ী ২য় ডোজ টিকা নেয়ার জন্য টিকাদান কেন্দ্রে আসার তারিখ লিখে দিবেন। একইভাবে ৩নং ঘরে ৩য় ডোজ টিকা প্রদানের পর সেশন প্ল্যান অনুযায়ী টিকা নেয়ার জন্য টিকাদান কেন্দ্রে আসার তারিখ লিখে দিবেন।
+                  </p>
+                </div>
+
+                <div class="epi-alert-box mt-3 text-center font-semibold">
+                  টিকার এই কার্ডটি যত্ন করে রাখুন। ভবিষ্যতে শিশুর জন্ম নিবন্ধন সনদ, শিশুকে স্কুলে ভর্তি এবং বিদেশে গমনের সময় এই কার্ডটির প্রয়োজন হবে।
+                </div>
+              </div>
+
+              <div class="epi-panel">
+                <div>
+                  <div class="epi-banner">শিশুকে সবগুলো টিকা দেয়ার জন্য কমপক্ষে ৫ বার টিকা কেন্দ্রে নিয়ে আসতে হবে</div>
+                  <table class="epi-track-table">
+                    <thead>
+                      <tr>
+                        <th rowspan="2" style="width: 25%;">টিকার নাম</th>
+                        <th colspan="5">টিকা প্রদানের তারিখ ও কর্মীর স্বাক্ষর (খালি ঘরে)</th>
+                      </tr>
+                      <tr>
+                        <th>১ম বার</th>
+                        <th>২য় বার</th>
+                        <th>৩য় বার</th>
+                        <th>৪র্থ বার</th>
+                        <th>৫ম বার</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="font-bold">বিসিজি<br/><span class="font-normal text-[9.5px]">(যক্ষ্মা)</span></td>
+                        <td class="epi-cell-active" data-epi-out="given1"></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-gray"></td>
+                      </tr>
+                      <tr>
+                        <td class="font-bold">পেন্টা<br/><span class="font-normal text-[9.5px]">(ডিপিটি, হেপ-বি, হিব)</span></td>
+                        <td class="epi-cell-active" data-epi-out="given1"></td>
+                        <td class="epi-cell-active" data-epi-out="given2"></td>
+                        <td class="epi-cell-active" data-epi-out="given3"></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-gray"></td>
+                      </tr>
+                      <tr>
+                        <td class="font-bold">ওপিভি<br/><span class="font-normal text-[9.5px]">(পোলিও)</span></td>
+                        <td class="epi-cell-active" data-epi-out="given1"></td>
+                        <td class="epi-cell-active" data-epi-out="given2"></td>
+                        <td class="epi-cell-active" data-epi-out="given3"></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-gray"></td>
+                      </tr>
+                      <tr>
+                        <td class="font-bold">পিসিভি<br/><span class="font-normal text-[9.5px]">(নিউমোনিয়া)</span></td>
+                        <td class="epi-cell-active" data-epi-out="given1"></td>
+                        <td class="epi-cell-active" data-epi-out="given2"></td>
+                        <td class="epi-cell-active" data-epi-out="given3"></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-gray"></td>
+                      </tr>
+                      <tr>
+                        <td class="font-bold">আইপিভি<br/><span class="font-normal text-[9.5px]">(পোলিও)</span></td>
+                        <td class="epi-cell-active" data-epi-out="given1"></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-active" data-epi-out="given3"></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-gray"></td>
+                      </tr>
+                      <tr>
+                        <td class="font-bold">এমআর<br/><span class="font-normal text-[9.5px]">(হাম ও রুবেলা)</span></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-active" data-epi-out="given4"></td>
+                        <td class="epi-cell-active" data-epi-out="given5"></td>
+                      </tr>
+                      <tr>
+                        <td class="font-bold">টিসিভি<br/><span class="font-normal text-[9.5px]">(টাইফয়েড)</span></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-gray"></td>
+                        <td class="epi-cell-active" data-epi-out="given4"></td>
+                        <td class="epi-cell-gray"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="epi-alert-box mt-3 text-center font-semibold">
+                  টিকা দেয়ার পর যে কোন সমস্যা/অসুবিধা হলে সাথে সাথে স্বাস্থ্যকর্মীকে খবর দিন। প্রয়োজনে শিশুকে নিকটস্থ স্বাস্থ্য কেন্দ্রে নিয়ে আসুন।
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== TAB 5: PRIMARY SCHOOL CERTIFICATE (প্রত্যয়নপত্র) ========== -->
+          <div id="doc-primary" class="doc-view hidden">
+            <div class="primary-cert-sheet">
+              <div class="primary-cert-inner">
+                <!-- Directorate of Primary Education Watermark Layer -->
+                <div id="primaryWmLayer" class="primary-wm-layer">
+                  <img
+                    id="primaryWmImg"
+                    src="images (2).jpg"
+                    alt="প্রাথমিক শিক্ষা অধিদপ্তর ওয়াটারমার্ক"
+                    onerror="this.style.display='none'; var fb=document.getElementById('primaryWmSvg'); if(fb) fb.style.display='block';"
+                  />
+                  <svg
+                    id="primaryWmSvg"
+                    style="display: none;"
+                    viewBox="0 0 360 396"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <path id="dpeArcTop" d="M 38,188 A 142,148 0 0,1 322,188" />
+                    </defs>
+
+                    <!-- Main Arched Magenta Frame (#B01C6B) -->
+                    <path
+                      d="M 16,380 L 16,184 A 164,168 0 0,1 344,184 L 344,380 Z"
+                      fill="#ffffff"
+                      stroke="#B01C6B"
+                      stroke-width="6"
+                      stroke-linejoin="round"
+                    />
+
+                    <!-- Curved Bengali Header Text -->
+                    <text
+                      fill="#B01C6B"
+                      font-size="29"
+                      font-weight="700"
+                      letter-spacing="0.4"
+                      font-family="'Hind Siliguri', 'Noto Sans Bengali', sans-serif"
+                    >
+                      <textPath href="#dpeArcTop" startOffset="50%" text-anchor="middle">সবার জন্য মানসম্মত শিক্ষা</textPath>
+                    </text>
+
+                    <!-- BOY (Left) -->
+                    <g transform="translate(2, 6)">
+                      <path d="M 68,236 Q 88,196 122,196 Q 156,196 176,236 L 172,262 L 72,262 Z" fill="#dbe6c4" stroke="#182218" stroke-width="4" />
+                      <rect x="113" y="182" width="18" height="20" rx="3" fill="#f7efbf" stroke="#182218" stroke-width="3.5" />
+                      <path d="M 106,198 L 122,218 L 100,214 Z" fill="#eef4df" stroke="#182218" stroke-width="3" />
+                      <path d="M 138,198 L 122,218 L 144,214 Z" fill="#eef4df" stroke="#182218" stroke-width="3" />
+                      <ellipse cx="88" cy="148" rx="7" ry="11" fill="#f7efbf" stroke="#182218" stroke-width="3.5" />
+                      <ellipse cx="156" cy="148" rx="7" ry="11" fill="#f7efbf" stroke="#182218" stroke-width="3.5" />
+                      <ellipse cx="122" cy="148" rx="33" ry="37" fill="#f7efbf" stroke="#182218" stroke-width="4" />
+                      <path
+                        d="M 86,143 C 85,104 106,94 126,95 C 147,96 160,111 158,143 C 149,126 135,120 119,122 C 104,124 94,131 86,143 Z"
+                        fill="#142318"
+                        stroke="#142318"
+                        stroke-width="2"
+                      />
+                      <path d="M 102,138 Q 109,133 116,138" fill="none" stroke="#182218" stroke-width="3" stroke-linecap="round" />
+                      <path d="M 128,138 Q 135,133 142,138" fill="none" stroke="#182218" stroke-width="3" stroke-linecap="round" />
+                      <circle cx="109" cy="148" r="4" fill="#182218" />
+                      <circle cx="135" cy="148" r="4" fill="#182218" />
+                      <path d="M 122,152 Q 119,159 124,160" fill="none" stroke="#182218" stroke-width="2.5" stroke-linecap="round" />
+                      <path d="M 108,167 Q 122,178 136,167" fill="#ffffff" stroke="#182218" stroke-width="3" stroke-linecap="round" />
+
+                      <!-- Open pale book with black "ক" -->
+                      <path d="M 48,208 L 122,232 L 122,306 L 48,282 Z" fill="#f3e7ea" stroke="#182218" stroke-width="4.5" stroke-linejoin="round" />
+                      <path d="M 186,208 L 122,232 L 122,306 L 186,282 Z" fill="#f3e7ea" stroke="#182218" stroke-width="4.5" stroke-linejoin="round" />
+                      <line x1="122" y1="232" x2="122" y2="306" stroke="#182218" stroke-width="4" />
+                      <text
+                        x="85"
+                        y="273"
+                        text-anchor="middle"
+                        fill="#182218"
+                        font-size="48"
+                        font-weight="700"
+                        transform="skewY(17) translate(0, -25)"
+                        font-family="'Hind Siliguri', 'Noto Sans Bengali', sans-serif"
+                      >ক</text>
+                      <g fill="#f7efbf" stroke="#182218" stroke-width="3">
+                        <ellipse cx="48" cy="240" rx="9" ry="5" />
+                        <ellipse cx="48" cy="250" rx="10" ry="5" />
+                        <ellipse cx="48" cy="260" rx="9" ry="5" />
+                      </g>
+                    </g>
+
+                    <!-- GIRL (Right) -->
+                    <g transform="translate(-2, 6)">
+                      <path d="M 184,236 Q 204,196 238,196 Q 272,196 292,236 L 288,262 L 188,262 Z" fill="#f5e6ea" stroke="#182218" stroke-width="4" />
+                      <rect x="229" y="182" width="18" height="20" rx="3" fill="#f7efbf" stroke="#182218" stroke-width="3.5" />
+                      <path d="M 214,200 Q 238,220 262,200" fill="none" stroke="#182218" stroke-width="4" />
+                      <circle cx="195" cy="146" r="10" fill="#142318" />
+                      <circle cx="190" cy="164" r="12" fill="#142318" />
+                      <circle cx="186" cy="182" r="10" fill="#142318" />
+                      <circle cx="281" cy="146" r="10" fill="#142318" />
+                      <circle cx="286" cy="164" r="12" fill="#142318" />
+                      <circle cx="290" cy="182" r="10" fill="#142318" />
+                      <ellipse cx="204" cy="148" rx="6.5" ry="10" fill="#f7efbf" stroke="#182218" stroke-width="3.5" />
+                      <ellipse cx="272" cy="148" rx="6.5" ry="10" fill="#f7efbf" stroke="#182218" stroke-width="3.5" />
+                      <ellipse cx="238" cy="148" rx="32" ry="36" fill="#f7efbf" stroke="#182218" stroke-width="4" />
+                      <path
+                        d="M 203,144 C 202,106 222,95 238,95 C 254,95 274,106 273,144 C 264,126 250,120 238,121 C 226,120 212,126 203,144 Z"
+                        fill="#142318"
+                        stroke="#142318"
+                        stroke-width="2"
+                      />
+                      <path d="M 218,138 Q 225,133 232,138" fill="none" stroke="#182218" stroke-width="3" stroke-linecap="round" />
+                      <path d="M 244,138 Q 251,133 258,138" fill="none" stroke="#182218" stroke-width="3" stroke-linecap="round" />
+                      <circle cx="225" cy="148" r="4" fill="#182218" />
+                      <circle cx="251" cy="148" r="4" fill="#182218" />
+                      <path d="M 238,152 Q 235,159 240,160" fill="none" stroke="#182218" stroke-width="2.5" stroke-linecap="round" />
+                      <path d="M 224,167 Q 238,178 252,167" fill="#ffffff" stroke="#182218" stroke-width="3" stroke-linecap="round" />
+
+                      <!-- Open blue ("অ") & green (red "১") book -->
+                      <path d="M 156,208 L 238,236 L 238,314 L 156,286 Z" fill="#00AEEF" stroke="#182218" stroke-width="4.5" stroke-linejoin="round" />
+                      <path d="M 320,208 L 238,236 L 238,314 L 320,286 Z" fill="#00A651" stroke="#182218" stroke-width="4.5" stroke-linejoin="round" />
+                      <line x1="238" y1="236" x2="238" y2="314" stroke="#182218" stroke-width="4" />
+                      <text
+                        x="197"
+                        y="277"
+                        text-anchor="middle"
+                        fill="#FFFFFF"
+                        font-size="46"
+                        font-weight="700"
+                        transform="skewY(18) translate(0, -64)"
+                        font-family="'Hind Siliguri', 'Noto Sans Bengali', sans-serif"
+                      >অ</text>
+                      <text
+                        x="279"
+                        y="277"
+                        text-anchor="middle"
+                        fill="#ED1C24"
+                        font-size="48"
+                        font-weight="700"
+                        transform="skewY(-18) translate(0, 88)"
+                        font-family="'Hind Siliguri', 'Noto Sans Bengali', sans-serif"
+                      >১</text>
+                      <g fill="#f7efbf" stroke="#182218" stroke-width="3">
+                        <ellipse cx="156" cy="240" rx="9" ry="5" />
+                        <ellipse cx="156" cy="250" rx="10" ry="5" />
+                        <ellipse cx="156" cy="260" rx="9" ry="5" />
+                        <ellipse cx="320" cy="240" rx="9" ry="5" />
+                        <ellipse cx="320" cy="250" rx="10" ry="5" />
+                        <ellipse cx="320" cy="260" rx="9" ry="5" />
+                      </g>
+                    </g>
+
+                    <!-- Bottom Horizontal Banner Box -->
+                    <line x1="16" y1="336" x2="344" y2="336" stroke="#B01C6B" stroke-width="5" />
+                    <text
+                      x="180"
+                      y="366"
+                      text-anchor="middle"
+                      fill="#008C45"
+                      font-size="25"
+                      font-weight="700"
+                      letter-spacing="0.3"
+                      font-family="'Hind Siliguri', 'Noto Sans Bengali', sans-serif"
+                    >প্রাথমিক শিক্ষা অধিদপ্তর</text>
+                  </svg>
+                </div>
+
+                <!-- Main Certificate Content -->
+                <div class="primary-content">
+                  <div>
+                    <!-- Top Bangladesh Government Circular Seal -->
+                    <div class="flex justify-center mb-2">
+                      <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-sm overflow-hidden">
+                        <img
+                          id="primaryLogoImg"
+                          src="bd_logo.png"
+                          alt="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার লোগো"
+                          class="w-full h-full object-contain"
+                          onerror="this.style.display='none'; var fb=document.getElementById('primaryLogoSvgFallback'); if(fb) fb.style.display='block';"
+                        />
+                        <svg
+                          id="primaryLogoSvgFallback"
+                          style="display: none;"
+                          viewBox="0 0 200 200"
+                          class="w-full h-full"
+                          xmlns="http://www.w3.org/2000/svg"
+                          aria-label="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার"
+                        >
+                          <defs>
+                            <path id="pTopArc" d="M 31,100 A 69,69 0 1,1 169,100" />
+                            <path id="pBottomArc" d="M 169,100 A 69,69 0 1,1 31,100" />
+                          </defs>
+                          <circle cx="100" cy="100" r="97" fill="#D91E18" />
+                          <circle cx="100" cy="100" r="90" fill="#FFFFFF" />
+                          <circle cx="100" cy="100" r="85" fill="none" stroke="#006A4E" stroke-width="2.5" />
+                          <circle cx="100" cy="100" r="57" fill="none" stroke="#006A4E" stroke-width="2.5" />
+                          <circle cx="100" cy="100" r="54" fill="#D91E18" />
+                          <text fill="#006A4E" font-size="14.5" font-weight="700" font-family="'Hind Siliguri', 'Noto Sans Bengali', sans-serif">
+                            <textPath href="#pTopArc" startOffset="50%" text-anchor="middle">গণপ্রজাতন্ত্রী বাংলাদেশ</textPath>
+                          </text>
+                          <text fill="#006A4E" font-size="15.5" font-weight="700" font-family="'Hind Siliguri', 'Noto Sans Bengali', sans-serif">
+                            <textPath href="#pBottomArc" startOffset="50%" text-anchor="middle">সরকার</textPath>
+                          </text>
+                          <g fill="#D91E18">
+                            <polygon points="24,91 26.2,97.2 32.8,97.2 27.5,101 29.5,107.2 24,103.5 18.5,107.2 20.5,101 15.2,97.2 21.8,97.2" />
+                            <polygon points="176,91 178.2,97.2 184.8,97.2 179.5,101 181.5,107.2 176,103.5 170.5,107.2 172.5,101 167.2,97.2 173.8,97.2" />
+                          </g>
+                          <path
+                            fill="#F9D234"
+                            stroke="#B8860B"
+                            stroke-width="1"
+                            stroke-linejoin="round"
+                            d="M 88,63 L 93,65 L 97,71 L 103,72 L 108,77 L 116,78 L 122,82 L 120,89 L 115,93 L 118,100 L 122,107 L 128,113 L 129,122 L 125,131 L 121,138 L 117,136 L 116,126 L 111,119 L 105,123 L 101,131 L 96,133 L 92,127 L 86,131 L 82,126 L 83,118 L 78,112 L 74,105 L 77,98 L 75,90 L 79,83 L 84,78 L 83,70 Z"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+
+                    <!-- Header Block -->
+                    <div class="text-center leading-snug">
+                      <div class="text-[14.5px] font-medium" data-primary-out="govLine"></div>
+                      <div class="text-[14.5px] font-medium" data-primary-out="ministryLine"></div>
+                      <div class="text-[22px] font-bold mt-0.5 tracking-wide" data-primary-out="directorateLine"></div>
+                      <div class="text-[17px] font-semibold mt-0.5" data-primary-out="schoolName"></div>
+                    </div>
+
+                    <!-- Est Year, Date & Serial No -->
+                    <div class="grid grid-cols-3 items-center text-[13.5px] mt-1">
+                      <div></div>
+                      <div class="text-center">বিদ্যালয় প্রতিষ্ঠার সন : <span data-primary-out="estYear"></span></div>
+                      <div class="text-right pr-4">তারিখঃ <span class="font-semibold" data-primary-out="certDate"></span></div>
+                    </div>
+                    <div class="text-left text-[13.5px] mt-1">
+                      সিরিয়াল নং: <span class="font-semibold" data-primary-out="serialNo"></span>
+                    </div>
+
+                    <!-- Certificate Title -->
+                    <div class="text-center mt-4 mb-5">
+                      <span class="text-[22px] font-bold border-b-2 border-[#9e6b43] pb-0.5 px-6 inline-block" data-primary-out="certTitle"></span>
+                    </div>
+
+                    <!-- Body Fill-in Lines -->
+                    <div class="text-[15.5px] leading-[2.1] space-y-1">
+                      <div class="flex items-baseline gap-1.5">
+                        <span class="shrink-0">এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, নাম :</span>
+                        <span class="primary-dotted flex-1" data-primary-out="studentName"></span>
+                      </div>
+                      <div class="flex items-baseline gap-1.5">
+                        <span class="shrink-0">পিতা :</span>
+                        <span class="primary-dotted flex-1" data-primary-out="fatherName"></span>
+                        <span class="shrink-0 ml-2">মাতা :</span>
+                        <span class="primary-dotted flex-1" data-primary-out="motherName"></span>
+                      </div>
+                      <div class="flex flex-wrap items-baseline gap-1.5">
+                        <span class="shrink-0">জন্ম তারিখ :</span>
+                        <span class="primary-dotted min-w-[44mm]" data-primary-out="dob"></span>
+                        <span class="shrink-0 ml-2">রোল নং :</span>
+                        <span class="primary-dotted min-w-[20mm]" data-primary-out="rollNo"></span>
+                        <span>এই বিদ্যালয়ে <span class="font-semibold" data-primary-out="academicYear"></span> শিক্ষাবর্ষে <span class="font-semibold" data-primary-out="className"></span> শ্রেণিতে অধ্যয়ন করেছে।</span>
+                      </div>
+                      <div data-primary-out="evalLine"></div>
+                      <div data-primary-out="wishLine"></div>
+                      <div data-primary-out="promoLine"></div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Signature Row -->
+                  <div class="flex justify-between items-end pt-10 px-6 text-[14.5px]">
+                    <div class="text-center min-w-[35mm]">
+                      <div class="font-semibold" data-primary-out="leftSigTitle"></div>
+                      <div class="font-semibold" data-primary-out="leftSigRole"></div>
+                    </div>
+                    <div class="text-center translate-y-4">
+                      <div class="font-semibold" data-primary-out="sealLabel"></div>
+                    </div>
+                    <div class="text-center min-w-[35mm]">
+                      <div class="font-semibold" data-primary-out="rightSigTitle"></div>
+                      <div class="font-semibold" data-primary-out="rightSigRole"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -664,7 +1991,27 @@
   </div>
 
   <script>
-    // Default official birth certificate data (ইউপিজমনি ফরম-৩)
+    // Safe helper for element lookup
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    // Toast notification helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = byId('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // ========== TAB 1: BIRTH CERTIFICATE DEFAULT DATA ==========
     const DEFAULT_DATA = {
       formCode: '(ইউপিজমনি ফরম- ৩)',
       topTitle: 'গণপ্রজাতন্ত্রী বাংলাদেশ',
@@ -693,71 +2040,53 @@
       sealLabel: '(নিবন্ধকের কার্যালয়ের সীলমোহর)',
       footnote: '* প্রথম চার অঙ্ক ব্যক্তির জন্ম সাল, পরবর্তী সাত অঙ্ক এরিয়া কোড ও শেষ ছয় অঙ্ক ধারা ক্রমিক।'
     };
-
     const EMPTY_DATA = Object.fromEntries(Object.keys(DEFAULT_DATA).map(k => [k, '']));
 
     // Generate dense circular guilloche SVG rosette fallback
     function buildGuillocheFallback() {
-      const group = document.getElementById('guillocheGroup');
+      const group = byId('guillocheGroup');
       if (!group) return;
-      group.innerHTML = '';
+      const ns = 'http://www.w3.org/2000/svg';
+      const numRings = 22;
+      const petals = 36;
+      const steps = 220;
 
-      // Outer spirograph rosette petals (matching circular bank/certificate guilloche)
-      const loops = 72;
-      for (let i = 0; i < loops; i++) {
-        const angle = (i * 360) / loops;
-        const ellipse = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
-        ellipse.setAttribute('cx', '0');
-        ellipse.setAttribute('cy', '-108');
-        ellipse.setAttribute('rx', '34');
-        ellipse.setAttribute('ry', '185');
-        ellipse.setAttribute('transform', `rotate(${angle})`);
-        ellipse.setAttribute('stroke-opacity', '0.6');
-        group.appendChild(ellipse);
+      for (let r = 0; r < numRings; r++) {
+        const baseRadius = 35 + r * 11.2;
+        const amp = 4.5 + (r % 3) * 1.4;
+        const phase = r * 0.28;
+        let d = '';
+        for (let i = 0; i <= steps; i++) {
+          const theta = (i / steps) * Math.PI * 2;
+          const rad = baseRadius + amp * Math.sin(petals * theta + phase);
+          const x = (Math.cos(theta) * rad).toFixed(2);
+          const y = (Math.sin(theta) * rad).toFixed(2);
+          d += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+        }
+        d += ' Z';
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('stroke-opacity', (0.28 + (r % 2) * 0.14).toFixed(2));
+        group.appendChild(path);
       }
 
-      // Inner scalloped rosette ring
-      const innerLoops = 36;
-      for (let i = 0; i < innerLoops; i++) {
-        const angle = (i * 360) / innerLoops;
-        const ellipse = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+      for (let k = 0; k < 48; k++) {
+        const angle = (k * 360) / 48;
+        const ellipse = document.createElementNS(ns, 'ellipse');
         ellipse.setAttribute('cx', '0');
-        ellipse.setAttribute('cy', '-46');
-        ellipse.setAttribute('rx', '12');
-        ellipse.setAttribute('ry', '46');
+        ellipse.setAttribute('cy', '-28');
+        ellipse.setAttribute('rx', '6');
+        ellipse.setAttribute('ry', '26');
         ellipse.setAttribute('transform', `rotate(${angle})`);
-        ellipse.setAttribute('stroke-opacity', '0.75');
+        ellipse.setAttribute('stroke-opacity', '0.32');
         group.appendChild(ellipse);
       }
-
-      // Concentric center circles
-      [96, 86, 48, 36, 22, 12].forEach(r => {
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('cx', '0');
-        circle.setAttribute('cy', '0');
-        circle.setAttribute('r', r);
-        circle.setAttribute('stroke-opacity', '0.8');
-        group.appendChild(circle);
-      });
-    }
-
-    // Toast helper
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
     }
 
     // Render 17-digit boxes
     function renderBrnBoxes(value) {
-      const container = document.getElementById('brnBoxes');
+      const container = byId('brnBoxes');
+      if (!container) return;
       container.innerHTML = '';
       const chars = Array.from(value || '');
       for (let i = 0; i < 17; i++) {
@@ -768,22 +2097,18 @@
       }
     }
 
-    // Load data into birth certificate form & preview
     function applyBirthData(data) {
       document.querySelectorAll('[data-bind]').forEach(input => {
         const key = input.getAttribute('data-bind');
         input.value = data[key] ?? '';
       });
-
       document.querySelectorAll('[data-out]').forEach(el => {
         const key = el.getAttribute('data-out');
         el.textContent = data[key] ?? '';
       });
-
       renderBrnBoxes(data.brn);
     }
 
-    // Bind live input updates for Birth Certificate
     document.querySelectorAll('[data-bind]').forEach(input => {
       input.addEventListener('input', () => {
         const key = input.getAttribute('data-bind');
@@ -796,46 +2121,55 @@
       });
     });
 
-    // Sample & Reset buttons
-    document.getElementById('btnSample').addEventListener('click', () => {
-      applyBirthData(DEFAULT_DATA);
-      showToast('স্যাম্পল ডাটা লোড হয়েছে');
-    });
+    const btnSample = byId('btnSample');
+    if (btnSample) {
+      btnSample.addEventListener('click', () => {
+        applyBirthData(DEFAULT_DATA);
+        showToast('স্যাম্পল ডাটা লোড হয়েছে');
+      });
+    }
 
-    document.getElementById('btnReset').addEventListener('click', () => {
-      applyBirthData(EMPTY_DATA);
-      showToast('সব ফিল্ড খালি করা হয়েছে');
-    });
+    const btnReset = byId('btnReset');
+    if (btnReset) {
+      btnReset.addEventListener('click', () => {
+        applyBirthData(EMPTY_DATA);
+        showToast('সব ফিল্ড খালি করা হয়েছে');
+      });
+    }
 
-    // Watermark Controls
-    const wmToggle = document.getElementById('wmToggle');
-    const wmOpacity = document.getElementById('wmOpacity');
-    const wmValueLabel = document.getElementById('wmValueLabel');
-    const wmLayer = document.getElementById('watermarkLayer');
+    // Birth Certificate Watermark Controls
+    const wmToggle = byId('wmToggle');
+    const wmOpacity = byId('wmOpacity');
+    const wmValueLabel = byId('wmValueLabel');
+    const wmLayer = byId('watermarkLayer');
 
     function updateWatermark() {
+      if (!wmOpacity || !wmValueLabel || !wmLayer || !wmToggle) return;
       const pct = Number(wmOpacity.value);
       wmValueLabel.textContent = `${pct}%`;
       document.documentElement.style.setProperty('--wm-opacity', (pct / 100).toString());
       wmLayer.style.display = wmToggle.checked ? 'flex' : 'none';
     }
 
-    wmToggle.addEventListener('change', updateWatermark);
-    wmOpacity.addEventListener('input', updateWatermark);
+    if (wmToggle) wmToggle.addEventListener('change', updateWatermark);
+    if (wmOpacity) wmOpacity.addEventListener('input', updateWatermark);
 
-    // Font Selector (Changes CSS variable --doc-font for both screen & @media print)
-    const fontSelect = document.getElementById('fontSelect');
-    fontSelect.addEventListener('change', () => {
-      document.documentElement.style.setProperty('--doc-font', fontSelect.value);
-      const label = fontSelect.options[fontSelect.selectedIndex].text.split(' ')[0];
-      showToast(`ফন্ট পরিবর্তন হয়েছে: ${label}`);
-    });
+    // Font Selector
+    const fontSelect = byId('fontSelect');
+    if (fontSelect) {
+      fontSelect.addEventListener('change', () => {
+        document.documentElement.style.setProperty('--doc-font', fontSelect.value);
+        const label = fontSelect.options[fontSelect.selectedIndex].text.split(' ')[0];
+        showToast(`ফন্ট পরিবর্তন হয়েছে: ${label}`);
+      });
+    }
 
     // Tab Switching
     let activeTab = 'birth';
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-tab');
+        if (!target) return;
         activeTab = target;
 
         document.querySelectorAll('.tab-btn').forEach(b => {
@@ -846,85 +2180,405 @@
           'tab-btn active bg-blue-600 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition cursor-pointer';
 
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        document.getElementById(`panel-${target}`).classList.remove('hidden');
+        const panel = byId(`panel-${target}`);
+        if (panel) panel.classList.remove('hidden');
 
         document.querySelectorAll('.doc-view').forEach(d => d.classList.add('hidden'));
-        document.getElementById(`doc-${target}`).classList.remove('hidden');
+        const docView = byId(`doc-${target}`);
+        if (docView) docView.classList.remove('hidden');
+
+        // Reset #printableArea dimensions properly for each tab type
+        const printable = byId('printableArea');
+        if (printable) {
+          if (target === 'epi') {
+            printable.style.width = 'auto';
+            printable.style.minHeight = 'auto';
+            printable.style.padding = '0';
+            printable.style.background = 'transparent';
+            printable.style.boxShadow = 'none';
+          } else if (target === 'primary') {
+            printable.style.width = '297mm';
+            printable.style.minHeight = '210mm';
+            printable.style.padding = '0';
+            printable.style.background = 'transparent';
+            printable.style.boxShadow = 'none';
+          } else {
+            printable.style.width = '';
+            printable.style.minHeight = '';
+            printable.style.padding = '';
+            printable.style.background = '';
+            printable.style.boxShadow = '';
+          }
+        }
       });
     });
 
-    // Bind Tab 2 (Application)
+    // ========== TAB 2: APPLICATION ==========
     function syncApplication() {
-      document.getElementById('outAppDate').textContent = document.getElementById('appDate').value;
-      document.getElementById('outAppTo').textContent = document.getElementById('appTo').value;
-      document.getElementById('outAppSubject').textContent = document.getElementById('appSubject').value;
-      document.getElementById('outAppBody').textContent = document.getElementById('appBody').value;
-      document.getElementById('outAppFrom').textContent = document.getElementById('appFrom').value;
+      const pairs = [
+        ['appDate', 'outAppDate'],
+        ['appTo', 'outAppTo'],
+        ['appSubject', 'outAppSubject'],
+        ['appBody', 'outAppBody'],
+        ['appFrom', 'outAppFrom']
+      ];
+      pairs.forEach(([inId, outId]) => {
+        const inp = byId(inId);
+        const out = byId(outId);
+        if (inp && out) out.textContent = inp.value;
+      });
     }
     ['appDate', 'appTo', 'appSubject', 'appBody', 'appFrom'].forEach(id => {
-      document.getElementById(id).addEventListener('input', syncApplication);
+      const el = byId(id);
+      if (el) el.addEventListener('input', syncApplication);
     });
 
-    // Bind Tab 3 (Custom)
+    // ========== TAB 3: CUSTOM ==========
     function syncCustom() {
-      document.getElementById('outCustomTitle').textContent = document.getElementById('customTitle').value;
-      document.getElementById('outCustomBody').textContent = document.getElementById('customBody').value;
+      const titleIn = byId('customTitle');
+      const titleOut = byId('outCustomTitle');
+      const bodyIn = byId('customBody');
+      const bodyOut = byId('outCustomBody');
+      if (titleIn && titleOut) titleOut.textContent = titleIn.value;
+      if (bodyIn && bodyOut) bodyOut.textContent = bodyIn.value;
     }
     ['customTitle', 'customBody'].forEach(id => {
-      document.getElementById(id).addEventListener('input', syncCustom);
+      const el = byId(id);
+      if (el) el.addEventListener('input', syncCustom);
     });
+
+    // Shared Logo Upload Helper
+    function bindLogoUploader(inputId, imgId, svgId, toastLabel) {
+      const input = byId(inputId);
+      const img = byId(imgId);
+      const svg = byId(svgId);
+      if (!input || !img || !svg) return;
+      input.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          img.src = ev.target.result;
+          img.style.display = 'block';
+          svg.style.display = 'none';
+          showToast(`${toastLabel} আপলোড হয়েছে`);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ========== TAB 4: EPI IMMUNIZATION CARD ==========
+    const EPI_DEFAULT_DATA = {
+      regNo: '২০২৬-০৪১২',
+      regDate: '০১-০২-২০২৬',
+      childName: 'আরিয়ান ইসলাম',
+      childGender: 'ছেলে',
+      dobDay: '১০',
+      dobMonth: '০১',
+      dobYear: '২০২৬',
+      brn: '২০২৬১৩১৯৫১৫১০৯৮৭৬',
+      motherName: 'সাদিয়া আক্তার',
+      fatherName: 'রফিকুল ইসলাম',
+      houseNo: '৪২',
+      village: 'তেতৈশ্বর',
+      upazila: 'শাহরাস্তি',
+      district: 'চাঁদপুর',
+      unionZone: 'পূর্ব চিতোষী',
+      wardNo: '০৫',
+      centerName: 'তেতৈশ্বর কমিউনিটি ক্লিনিক',
+      subBlock: 'খ-২',
+      workerName: 'নাসরিন সুলতানা',
+      workerMobile: '০১৭০০-০০০০০০',
+      due1: '২১-০২-২০২৬',
+      due2: '২১-০৩-২০২৬',
+      due3: '১৮-০৪-২০২৬',
+      due4: '০৭-১০-২০২৬',
+      due5: '১০-০৪-২০২৭',
+      given1: '২১-০২-২০২৬',
+      given2: '',
+      given3: '',
+      given4: '',
+      given5: ''
+    };
+    const EPI_EMPTY_DATA = Object.fromEntries(Object.keys(EPI_DEFAULT_DATA).map(k => [k, '']));
+
+    function applyEpiData(data) {
+      document.querySelectorAll('[data-epi-bind]').forEach(input => {
+        const key = input.getAttribute('data-epi-bind');
+        input.value = data[key] ?? '';
+      });
+      document.querySelectorAll('[data-epi-out]').forEach(el => {
+        const key = el.getAttribute('data-epi-out');
+        el.textContent = data[key] ?? '';
+      });
+    }
+
+    document.querySelectorAll('[data-epi-bind]').forEach(input => {
+      input.addEventListener('input', () => {
+        const key = input.getAttribute('data-epi-bind');
+        document.querySelectorAll(`[data-epi-out="${key}"]`).forEach(out => {
+          out.textContent = input.value;
+        });
+      });
+    });
+
+    const btnEpiSample = byId('btnEpiSample');
+    if (btnEpiSample) {
+      btnEpiSample.addEventListener('click', () => {
+        applyEpiData(EPI_DEFAULT_DATA);
+        showToast('ইপিআই কার্ডের স্যাম্পল ডাটা লোড হয়েছে');
+      });
+    }
+
+    const btnEpiReset = byId('btnEpiReset');
+    if (btnEpiReset) {
+      btnEpiReset.addEventListener('click', () => {
+        applyEpiData(EPI_EMPTY_DATA);
+        showToast('ইপিআই কার্ডের সব ফিল্ড খালি করা হয়েছে');
+      });
+    }
+
+    bindLogoUploader('epiLogoUpload', 'epiLogoImg', 'epiLogoSvgFallback', 'সরকারি লোগো');
+    bindLogoUploader('dghsLogoUpload', 'dghsLogoImg', 'dghsLogoSvgFallback', 'স্বাস্থ্য অধিদপ্তর লোগো');
+    bindLogoUploader('epiFooterLogoUpload', 'epiFooterLogoImg', 'epiFooterLogoSvgFallback', 'ইপিআই লোগো');
+
+    const btnEpiLogoReset = byId('btnEpiLogoReset');
+    if (btnEpiLogoReset) {
+      btnEpiLogoReset.addEventListener('click', () => {
+        const configs = [
+          ['epiLogoUpload', 'epiLogoImg', 'epiLogoSvgFallback', 'bd_logo.png'],
+          ['dghsLogoUpload', 'dghsLogoImg', 'dghsLogoSvgFallback', 'dghs_logo.png'],
+          ['epiFooterLogoUpload', 'epiFooterLogoImg', 'epiFooterLogoSvgFallback', 'epi_logo.png']
+        ];
+        configs.forEach(([inputId, imgId, svgId, defaultSrc]) => {
+          const inp = byId(inputId);
+          const img = byId(imgId);
+          const svg = byId(svgId);
+          if (inp) inp.value = '';
+          if (img) {
+            img.src = defaultSrc;
+            img.style.display = 'block';
+          }
+          if (svg) svg.style.display = 'none';
+        });
+        showToast('সব ডিফল্ট লোগো সেট করা হয়েছে');
+      });
+    }
+
+    document.querySelectorAll('.epi-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-epi-view');
+        document.querySelectorAll('.epi-view-btn').forEach(b => {
+          b.className = 'epi-view-btn bg-white text-slate-700 border border-slate-300 text-xs font-semibold py-1.5 rounded-lg cursor-pointer';
+        });
+        btn.className = 'epi-view-btn bg-blue-600 text-white text-xs font-semibold py-1.5 rounded-lg cursor-pointer';
+
+        const front = byId('epi-front-sheet');
+        const back = byId('epi-back-sheet');
+        if (front) front.style.display = (mode === 'both' || mode === 'front') ? 'grid' : 'none';
+        if (back) back.style.display = (mode === 'both' || mode === 'back') ? 'grid' : 'none';
+      });
+    });
+
+    // ========== TAB 5: PRIMARY SCHOOL CERTIFICATE ==========
+    const PRIMARY_DEFAULT_DATA = {
+      govLine: 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকার',
+      ministryLine: 'প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়',
+      directorateLine: 'প্রাথমিক শিক্ষা অধিদপ্তর',
+      schoolName: 'সরকারি প্রাথমিক বিদ্যালয়, ফকিরহাট, বাগেরহাট।',
+      estYear: '১৯৬০ খ্রি:',
+      certDate: '২০-১২-২০২৬',
+      serialNo: '০১/২০২৬',
+      certTitle: 'প্রত্যয়নপত্র',
+      studentName: 'মোঃ তানভীর আহমেদ',
+      fatherName: 'মোঃ কামরুল ইসলাম',
+      motherName: 'মোছাঃ সালমা বেগম',
+      dob: '১৫-০৫-২০১০',
+      rollNo: '০৫',
+      academicYear: '২০২০',
+      className: '৫ম',
+      evalLine: 'তার ৫ম শ্রেণির শিখন মূল্যায়ন সন্তোষজনক।',
+      wishLine: 'আমি তার সর্বাঙ্গীন সাফল্য কামনা করি।',
+      promoLine: 'সে পরবর্তী শ্রেণিতে উত্তীর্ণ হওয়ার যোগ্য।',
+      leftSigTitle: 'স্বাক্ষর',
+      leftSigRole: 'শ্রেণি শিক্ষক',
+      sealLabel: 'সীল',
+      rightSigTitle: 'স্বাক্ষর',
+      rightSigRole: 'প্রধান শিক্ষক'
+    };
+    const PRIMARY_EMPTY_DATA = Object.fromEntries(Object.keys(PRIMARY_DEFAULT_DATA).map(k => [k, '']));
+
+    function applyPrimaryData(data) {
+      document.querySelectorAll('[data-primary-bind]').forEach(input => {
+        const key = input.getAttribute('data-primary-bind');
+        input.value = data[key] ?? '';
+      });
+      document.querySelectorAll('[data-primary-out]').forEach(el => {
+        const key = el.getAttribute('data-primary-out');
+        el.textContent = data[key] ?? '';
+      });
+    }
+
+    document.querySelectorAll('[data-primary-bind]').forEach(input => {
+      input.addEventListener('input', () => {
+        const key = input.getAttribute('data-primary-bind');
+        document.querySelectorAll(`[data-primary-out="${key}"]`).forEach(out => {
+          out.textContent = input.value;
+        });
+      });
+    });
+
+    const btnPrimarySample = byId('btnPrimarySample');
+    if (btnPrimarySample) {
+      btnPrimarySample.addEventListener('click', () => {
+        applyPrimaryData(PRIMARY_DEFAULT_DATA);
+        showToast('প্রত্যয়নপত্রের স্যাম্পল ডাটা লোড হয়েছে');
+      });
+    }
+
+    const btnPrimaryReset = byId('btnPrimaryReset');
+    if (btnPrimaryReset) {
+      btnPrimaryReset.addEventListener('click', () => {
+        applyPrimaryData(PRIMARY_EMPTY_DATA);
+        showToast('প্রত্যয়নপত্রের সব ফিল্ড খালি করা হয়েছে');
+      });
+    }
+
+    // Primary Top Gov Logo Upload & Reset
+    bindLogoUploader('primaryLogoUpload', 'primaryLogoImg', 'primaryLogoSvgFallback', 'সরকারি লোগো');
+    const btnPrimaryLogoReset = byId('btnPrimaryLogoReset');
+    if (btnPrimaryLogoReset) {
+      btnPrimaryLogoReset.addEventListener('click', () => {
+        const inp = byId('primaryLogoUpload');
+        const img = byId('primaryLogoImg');
+        const svg = byId('primaryLogoSvgFallback');
+        if (inp) inp.value = '';
+        if (img) {
+          img.src = 'bd_logo.png';
+          img.style.display = 'block';
+        }
+        if (svg) svg.style.display = 'none';
+        showToast('ডিফল্ট লোগো সেট করা হয়েছে');
+      });
+    }
+
+    // Primary Watermark Controls (Toggle, Opacity 24%, Size 85% / 105mm base)
+    const primaryWmToggle = byId('primaryWmToggle');
+    const primaryWmOpacity = byId('primaryWmOpacity');
+    const primaryWmValueLabel = byId('primaryWmValueLabel');
+    const primaryWmSize = byId('primaryWmSize');
+    const primaryWmSizeLabel = byId('primaryWmSizeLabel');
+    const primaryWmLayer = byId('primaryWmLayer');
+
+    function updatePrimaryWatermark() {
+      if (!primaryWmLayer) return;
+      if (primaryWmOpacity && primaryWmValueLabel) {
+        const pct = Number(primaryWmOpacity.value);
+        primaryWmValueLabel.textContent = `${pct}%`;
+        document.documentElement.style.setProperty('--primary-wm-opacity', (pct / 100).toString());
+      }
+      if (primaryWmSize && primaryWmSizeLabel) {
+        const scalePct = Number(primaryWmSize.value);
+        const mmVal = Math.round((105 * scalePct) / 100);
+        primaryWmSizeLabel.textContent = `${scalePct}% (${mmVal}mm)`;
+        document.documentElement.style.setProperty('--primary-wm-size', `${mmVal}mm`);
+      }
+      if (primaryWmToggle) {
+        primaryWmLayer.style.display = primaryWmToggle.checked ? 'flex' : 'none';
+      }
+    }
+
+    if (primaryWmToggle) primaryWmToggle.addEventListener('change', updatePrimaryWatermark);
+    if (primaryWmOpacity) primaryWmOpacity.addEventListener('input', updatePrimaryWatermark);
+    if (primaryWmSize) primaryWmSize.addEventListener('input', updatePrimaryWatermark);
+
+    // Custom Watermark Image Upload & Reset
+    bindLogoUploader('primaryWmUpload', 'primaryWmImg', 'primaryWmSvg', 'ওয়াটারমার্ক ছবি');
+    const btnPrimaryWmReset = byId('btnPrimaryWmReset');
+    if (btnPrimaryWmReset) {
+      btnPrimaryWmReset.addEventListener('click', () => {
+        const inp = byId('primaryWmUpload');
+        const img = byId('primaryWmImg');
+        const svg = byId('primaryWmSvg');
+        if (inp) inp.value = '';
+        if (img) {
+          img.src = '';
+          img.style.display = 'none';
+        }
+        if (svg) svg.style.display = 'block';
+        showToast('ডিফল্ট SVG ওয়াটারমার্ক সেট করা হয়েছে');
+      });
+    }
 
     // Print / PDF
-    document.getElementById('btnPrint').addEventListener('click', () => {
-      window.print();
-    });
+    const btnPrint = byId('btnPrint');
+    if (btnPrint) {
+      btnPrint.addEventListener('click', () => {
+        window.print();
+      });
+    }
 
     // Export as Word (.doc)
-    document.getElementById('btnDoc').addEventListener('click', () => {
-      try {
-        const activeView = document.getElementById(`doc-${activeTab}`);
-        const selectedFont = fontSelect.value;
-        const contentHtml = `
-          <html xmlns:o="urn:schemas-microsoft-com:office:office"
-                xmlns:w="urn:schemas-microsoft-com:office:word"
-                xmlns="http://www.w3.org/TR/REC-html40">
-          <head>
-            <meta charset="utf-8" />
-            <title>Bangla Document</title>
-            <style>
-              body { font-family: ${selectedFont}; color: #000; }
-              .cert-outer-border { border: 1.5px solid #000; padding: 18px 24px; }
-              .digit-boxes { display: inline-table; border-collapse: collapse; }
-              .digit-box { display: inline-block; width: 22px; height: 24px; border: 1px solid #000; text-align: center; font-weight: bold; }
-              .reg-book-box { display: inline-block; padding: 2px 10px; border: 1px solid #000; font-weight: bold; }
-            </style>
-          </head>
-          <body>
-            ${activeView.innerHTML}
-          </body>
-          </html>
-        `;
-        const blob = new Blob(['\ufeff', contentHtml], { type: 'application/msword' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = activeTab === 'birth' ? 'birth-certificate-form-3.doc' : `${activeTab}-document.doc`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        showToast('Word (.doc) ফাইল ডাউনলোড হয়েছে');
-      } catch (err) {
-        showToast('ফাইল এক্সপোর্ট করতে সমস্যা হয়েছে');
-      }
-    });
+    const btnDoc = byId('btnDoc');
+    if (btnDoc) {
+      btnDoc.addEventListener('click', () => {
+        try {
+          const activeView = byId(`doc-${activeTab}`);
+          if (!activeView) return;
+          const selectedFont = fontSelect ? fontSelect.value : "'Tiro Bangla', serif";
+          const contentHtml = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                  xmlns:w="urn:schemas-microsoft-com:office:word"
+                  xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+              <meta charset="utf-8" />
+              <title>Bangla Document</title>
+              <style>
+                body { font-family: ${selectedFont}; color: #000; }
+                .cert-outer-border { border: 1.5px solid #000; padding: 18px 24px; }
+                .digit-boxes { display: inline-table; border-collapse: collapse; }
+                .digit-box { display: inline-block; width: 22px; height: 24px; border: 1px solid #000; text-align: center; font-weight: bold; }
+                .reg-book-box { display: inline-block; padding: 2px 10px; border: 1px solid #000; font-weight: bold; }
+                .primary-cert-sheet { background: #f5df9c; padding: 18px; }
+                .primary-cert-inner { border: 4px solid #9e6b43; background: #fdf6e3; padding: 18px 28px; }
+                .primary-dotted { border-bottom: 1.5px dotted #3a2e25; padding: 0 6px; font-weight: bold; }
+              </style>
+            </head>
+            <body>
+              ${activeView.innerHTML}
+            </body>
+            </html>
+          `;
+          const blob = new Blob(['\ufeff', contentHtml], { type: 'application/msword' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download =
+            activeTab === 'birth'
+              ? 'birth-certificate-form-3.doc'
+              : activeTab === 'primary'
+                ? 'primary-school-certificate.doc'
+                : `${activeTab}-document.doc`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+          showToast('Word (.doc) ফাইল ডাউনলোড হয়েছে');
+        } catch (err) {
+          showToast('ফাইল এক্সপোর্ট করতে সমস্যা হয়েছে');
+        }
+      });
+    }
 
-    // Initialize App
+    // Initialize Application
     buildGuillocheFallback();
     applyBirthData(DEFAULT_DATA);
+    applyEpiData(EPI_DEFAULT_DATA);
+    applyPrimaryData(PRIMARY_DEFAULT_DATA);
     syncApplication();
     syncCustom();
     updateWatermark();
+    updatePrimaryWatermark();
   </script>
 </body>
 </html>
