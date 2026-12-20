@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>বাংলা ডকুমেন্ট অটো-ফিল ও এক্সপোর্ট স্টুডিও</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Bengali, Hind Siliguri, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* UI Base Font */
+    body {
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbar for Form Panel */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* A4 Preview Sheet Styling */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #222222;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12), 0 1px 4px rgba(15, 23, 42, 0.08);
+      position: relative;
+      box-sizing: border-box;
+      padding: 12mm;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    /* Responsive Scaling for Preview Wrapper on smaller screens */
+    .preview-stage {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 1024px) {
+      .a4-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+      }
+    }
+
+    /* Inner Document Frame */
+    .doc-frame {
+      border: 1.5px solid #333333;
+      min-height: calc(297mm - 24mm);
+      padding: 10mm 11mm;
+      position: relative;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 2;
+      background: transparent;
+    }
+
+    @media (max-width: 1024px) {
+      .doc-frame {
+        min-height: 600px;
+        padding: 16px;
+      }
+    }
+
+    /* Guilloche Watermark Layer */
+    .watermark-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .watermark-layer svg {
+      width: 155mm;
+      height: 155mm;
+      max-width: 90%;
+      max-height: 90%;
+    }
+
+    .doc-content-layer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Digit Boxes for 17-digit Birth Registration Number */
+    .digit-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 24px;
+      border: 1px solid #333333;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.7);
+      margin-right: -1px;
+    }
+
+    .book-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 6px;
+      border: 1px solid #333333;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Smooth Toast Message */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Strict A4 Print Styles */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      main, .preview-panel, .preview-stage {
+        display: block !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+      }
+
+      .a4-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+        padding: 10mm !important;
+        box-shadow: none !important;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+      }
+
+      .doc-frame {
+        height: calc(297mm - 20mm) !important;
+        min-height: calc(297mm - 20mm) !important;
+      }
+
+      .digit-box, .book-box {
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Subtle Top Disclaimer Banner (Hidden on Print) -->
+  <div class="no-print bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-1.5 text-xs sm:text-sm text-center">
+    <span class="font-semibold">নোট:</span> এই টুলটি শুধুমাত্র ডকুমেন্ট লেআউট, ডিজাইন ও ফরম্যাট অনুশীলনের জন্য তৈরি। সরকারি বা অফিসিয়াল কাজে এডিট করা কপি ব্যবহার করবেন না।
+  </div>
+
+  <!-- Top Header Bar (Hidden on Print) -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm font-bold text-lg">
+          ব
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-800 leading-tight">বাংলা ডকুমেন্ট অটো-ফিল স্টুডিও</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500">লিখুন, লাইভ প্রিভিউ দেখুন, PDF প্রিন্ট বা Word (.doc) সেভ করুন</p>
+        </div>
+      </div>
+
+      <!-- Actions: Font Selector + Export Buttons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Font Selector -->
+        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+          <label for="fontSelect" class="text-xs font-medium text-slate-600 whitespace-nowrap">ফন্ট:</label>
+          <select id="fontSelect" class="bg-transparent text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
+            <option value="'Kalpurush', 'Noto Sans Bengali', sans-serif" data-doc-font="Kalpurush">Kalpurush (কালপুরুষ)</option>
+            <option value="'SolaimanLipi', 'Noto Sans Bengali', sans-serif" data-doc-font="SolaimanLipi">SolaimanLipi (সোলাইমানলিপি)</option>
+            <option value="'Noto Sans Bengali', sans-serif" data-doc-font="Noto Sans Bengali" selected>Noto Sans Bengali</option>
+            <option value="'Hind Siliguri', sans-serif" data-doc-font="Hind Siliguri">Hind Siliguri</option>
+          </select>
+        </div>
+
+        <!-- Print / PDF Button -->
+        <button id="printBtn" type="button" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+          </svg>
+          PDF / প্রিন্ট করুন
+        </button>
+
+        <!-- Word (.doc) Export Button -->
+        <button id="exportWordBtn" type="button" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a2 2 0 002 2h14a2 2 0 002-2v-3M16 3H8a2 2 0 00-2 2v2h12V5a2 2 0 00-2-2z"/>
+          </svg>
+          Word (.doc) সেভ করুন
+        </button>
+      </div>
+    </div>
+
+    <!-- Template Tabs -->
+    <div class="bg-slate-50 border-t border-slate-200 px-4">
+      <div class="max-w-[1600px] mx-auto flex items-center gap-1 overflow-x-auto custom-scroll py-1.5">
+        <button type="button" data-template="birth" class="template-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-blue-600 text-white shadow-sm">
+          ১. জন্ম সনদ লেআউট (ফরম-৩)
+        </button>
+        <button type="button" data-template="application" class="template-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-200/70">
+          ২. সাধারণ আবেদনপত্র (Application)
+        </button>
+        <button type="button" data-template="custom" class="template-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-200/70">
+          ৩. কাস্টম ফরম্যাট (নিজের মতো)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-0">
+
+    <!-- LEFT PANEL: Auto-Fill Form (Hidden on Print) -->
+    <aside class="no-print lg:col-span-5 xl:col-span-4 bg-white border-r border-slate-200 lg:h-[calc(100vh-145px)] lg:overflow-y-auto custom-scroll p-4 sm:p-5">
+      <!-- Form Header Controls -->
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+        <div>
+          <h2 id="formPanelTitle" class="text-sm sm:text-base font-bold text-slate-800">তথ্য পূরণ করুন (অটো-ফিল)</h2>
+          <p class="text-[11px] text-slate-500">লিখার সাথে সাথে ডানপাশে A4 পেজ আপডেট হবে</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="sampleBtn" type="button" class="text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+            স্যাম্পল ডাটা
+          </button>
+          <button id="clearBtn" type="button" class="text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition cursor-pointer">
+            রিসেট
+          </button>
+        </div>
+      </div>
+
+      <!-- Watermark Controls -->
+      <div class="mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="flex items-center justify-between mb-2">
+          <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input id="watermarkToggle" type="checkbox" checked class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
+            বৃত্তাকার ওয়াটারমার্ক দেখান (Guilloche)
+          </label>
+          <span id="opacityValue" class="text-xs font-mono text-slate-500">22%</span>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] text-slate-500">
+          <span>হালকা</span>
+          <input id="watermarkOpacity" type="range" min="5" max="60" value="22" class="flex-1 accent-blue-600 cursor-pointer">
+          <span>গাঢ়</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Form Container -->
+      <form id="dynamicForm" class="space-y-3" autocomplete="off">
+        <!-- Populated dynamically by JavaScript based on selected template -->
+      </form>
+    </aside>
+
+    <!-- RIGHT PANEL: Real-Time A4 Preview -->
+    <section class="preview-panel lg:col-span-7 xl:col-span-8 bg-slate-200/70 lg:h-[calc(100vh-145px)] lg:overflow-y-auto custom-scroll">
+      <div class="preview-stage">
+        <!-- The Actual A4 Sheet -->
+        <div id="a4Sheet" class="a4-sheet">
+          <!-- Rendered Template Content Goes Here -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification (Never use alert()) -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg">
+    সফলভাবে সম্পন্ন হয়েছে!
+  </div>
+
+  <script>
+    /**
+     * Generates a clean, crisp SVG Guilloche circular watermark pattern.
+     * Supports dynamic opacity/darkness via CSS opacity on the wrapper.
+     */
+    function buildGuillocheSVG() {
+      const cx = 300;
+      const cy = 300;
+      let paths = '';
+      const rings = 28;
+      for (let r = 0; r < rings; r++) {
+        const baseR = 45 + r * 8.6;
+        const amp = 6 + (r % 5) * 1.6;
+        const freq = 24;
+        const phase = (r * Math.PI) / 14;
+        let d = '';
+        const steps = 240;
+        for (let i = 0; i <= steps; i++) {
+          const theta = (i / steps) * Math.PI * 2;
+          const rad = baseR + Math.sin(freq * theta + phase) * amp;
+          const x = cx + rad * Math.cos(theta);
+          const y = cy + rad * Math.sin(theta);
+          d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1) + ' ';
+        }
+        d += 'Z';
+        paths += `<path d="${d}" fill="none" stroke="#333333" stroke-width="0.9"/>`;
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" aria-hidden="true">${paths}</svg>`;
+    }
+
+    const GUILLOCHE_SVG = buildGuillocheSVG();
+
+    // Application State: Templates & Fields
+    const TEMPLATES = {
+      birth: {
+        title: 'জন্ম সনদ লেআউট (ফরম-৩)',
+        defaultWatermark: true,
+        fields: [
+          { id: 'formCode', label: 'ফরম কোড (ডান কোণে)', placeholder: '(ইউপিজমনি ফরম- ৩)' },
+          { id: 'govHeader', label: 'শীর্ষ শিরোনাম', placeholder: 'গণপ্রজাতন্ত্রী বাংলাদেশ' },
+          { id: 'officeTitle', label: 'কার্যালয়ের নাম', placeholder: 'জন্ম ও মৃত্যু নিবন্ধকের কার্যালয়' },
+          { id: 'unionName', label: 'ইউনিয়ন / পৌরসভা', placeholder: 'পূর্ব চিতোষী ইউনিয়ন পরিষদ' },
+          { id: 'locationLine', label: 'উপজেলা ও জেলা', placeholder: 'শাহরাস্তি, চাঁদপুর' },
+          { id: 'docTitle', label: 'সনদের শিরোনাম', placeholder: 'জন্ম সনদ' },
+          { id: 'ruleLine', label: 'বিধিমালা লাইন', placeholder: '[বিধি- ৯, জন্ম ও মৃত্যু নিবন্ধন (ইউনিয়ন পরিষদ) বিধিমালা, ২০০৬]' },
+          { id: 'subRuleLine', label: 'উপ-লাইন', placeholder: '(জন্ম নিবন্ধন বহি হইতে উদ্ধৃত)' },
+          { id: 'bookNo', label: 'নিবন্ধন বহি নং', placeholder: '৮', half: true },
+          { id: 'regDate', label: 'নিবন্ধনের তারিখ', placeholder: '১৭-০৬-২০১৭', half: true },
+          { id: 'issueDate', label: 'সনদ ইস্যুর তারিখ', placeholder: '১৭-০৬-২০১৭', half: true },
+          { id: 'regNumber', label: 'জন্ম নিবন্ধন নম্বর (১৭ অঙ্ক)', placeholder: '১৯৯২১৩১৯৫১৫১০৬০০৪' },
+          { id: 'personName', label: 'নাম', placeholder: 'মামুন মিয়া' },
+          { id: 'dob', label: 'জন্ম তারিখ (সংখ্যায়)', placeholder: '০১-০১-১৯৯২', half: true },
+          { id: 'gender', label: 'লিঙ্গ', placeholder: 'পুরুষ', half: true },
+          { id: 'dobWords', label: 'জন্ম তারিখ (কথায়)', placeholder: 'পহেলা জানুয়ারী উনিশ শত বিরানব্বই' },
+          { id: 'birthPlace1', label: 'জন্ম স্থান (লাইন ১)', placeholder: 'গ্রামঃ তেতৈশ্বর, ইউনিয়নঃ চিতোষী পূর্ব,' },
+          { id: 'birthPlace2', label: 'জন্ম স্থান (লাইন ২)', placeholder: 'উপজেলাঃ শাহরাস্তি, জেলাঃ চাঁদপুর।' },
+          { id: 'fatherName', label: 'পিতার নাম', placeholder: 'নুরুল ইসলাম', half: true },
+          { id: 'fatherNat', label: 'পিতার জাতীয়তা', placeholder: 'বাংলাদেশী', half: true },
+          { id: 'motherName', label: 'মাতার নাম', placeholder: 'নুরজাহান', half: true },
+          { id: 'motherNat', label: 'মাতার জাতীয়তা', placeholder: 'বাংলাদেশী', half: true },
+          { id: 'permAddr1', label: 'স্থায়ী ঠিকানা (লাইন ১)', placeholder: 'গ্রামঃ তেতৈশ্বর, পোঃ কাদরা,' },
+          { id: 'permAddr2', label: 'স্থায়ী ঠিকানা (লাইন ২)', placeholder: 'উপজেলাঃ শাহরাস্তি, জেলাঃ চাঁদপুর।' },
+          { id: 'leftSig', label: 'বাম স্বাক্ষর লেবেল', placeholder: '(ইউপি সচিব - স্বাক্ষর ও সিল)', half: true },
+          { id: 'rightSig', label: 'ডান স্বাক্ষর লেবেল', placeholder: '(নিবন্ধকের স্বাক্ষর ও নামসহ সীল)', half: true },
+          { id: 'sealLabel', label: 'নিচের সীলমোহর লেবেল', placeholder: '(নিবন্ধকের কার্যালয়ের সীলমোহর)' },
+          { id: 'footnote', label: 'ফুটনোট', placeholder: '* প্রথম চার অঙ্ক ব্যক্তির জন্ম সাল, পরবর্তী সাত অঙ্ক এরিয়া কোড ও শেষ ছয় অঙ্ক ধারা ক্রমিক।' }
+        ],
+        sampleData: {
+          formCode: '(ইউপিজমনি ফরম- ৩)',
+          govHeader: 'গণপ্রজাতন্ত্রী বাংলাদেশ',
+          officeTitle: 'জন্ম ও মৃত্যু নিবন্ধকের কার্যালয়',
+          unionName: 'পূর্ব চিতোষী ইউনিয়ন পরিষদ',
+          locationLine: 'শাহরাস্তি, চাঁদপুর',
+          docTitle: 'জন্ম সনদ',
+          ruleLine: '[বিধি- ৯, জন্ম ও মৃত্যু নিবন্ধন (ইউনিয়ন পরিষদ) বিধিমালা, ২০০৬]',
+          subRuleLine: '(জন্ম নিবন্ধন বহি হইতে উদ্ধৃত)',
+          bookNo: '৮',
+          regDate: '১৭-০৬-২০১৭',
+          issueDate: '১৭-০৬-২০১৭',
+          regNumber: '১৯৯২১৩১৯৫১৫১০৬০০৪',
+          personName: 'মামুন মিয়া',
+          dob: '০১-০১-১৯৯২',
+          gender: 'পুরুষ',
+          dobWords: 'পহেলা জানুয়ারী উনিশ শত বিরানব্বই',
+          birthPlace1: 'গ্রামঃ তেতৈশ্বর, ইউনিয়নঃ চিতোষী পূর্ব,',
+          birthPlace2: 'উপজেলাঃ শাহরাস্তি, জেলাঃ চাঁদপুর।',
+          fatherName: 'নুরুল ইসলাম',
+          fatherNat: 'বাংলাদেশী',
+          motherName: 'নুরজাহান',
+          motherNat: 'বাংলাদেশী',
+          permAddr1: 'গ্রামঃ তেতৈশ্বর, পোঃ কাদরা,',
+          permAddr2: 'উপজেলাঃ শাহরাস্তি, জেলাঃ চাঁদপুর।',
+          leftSig: '(ইউপি সচিব - স্বাক্ষর ও সিল)',
+          rightSig: '(নিবন্ধকের স্বাক্ষর ও নামসহ সীল)',
+          sealLabel: '(নিবন্ধকের কার্যালয়ের সীলমোহর)',
+          footnote: '* প্রথম চার অঙ্ক ব্যক্তির জন্ম সাল, পরবর্তী সাত অঙ্ক এরিয়া কোড ও শেষ ছয় অঙ্ক ধারা ক্রমিক।'
+        }
+      },
+
+      application: {
+        title: 'সাধারণ আবেদনপত্র (Application)',
+        defaultWatermark: false,
+        fields: [
+          { id: 'appDate', label: 'তারিখ', placeholder: '২০ ডিসেম্বর, ২০২৬' },
+          { id: 'recipient', label: 'প্রাপক / পদবি', placeholder: 'বরাবর,\nপ্রধান শিক্ষক / ব্যবস্থাপক' },
+          { id: 'institution', label: 'প্রতিষ্ঠান ও ঠিকানা', placeholder: 'আদর্শ উচ্চ বিদ্যালয়\nশাহরাস্তি, চাঁদপুর।' },
+          { id: 'subject', label: 'বিষয়', placeholder: 'ছুটির জন্য আবেদন।' },
+          { id: 'salutation', label: 'সম্বোধন', placeholder: 'মহোদয়,' },
+          { id: 'bodyText', label: 'মূল বক্তব্য', type: 'textarea', rows: 6, placeholder: 'বিনীত নিবেদন এই যে, ...' },
+          { id: 'closingLine', label: 'সমাপনী বাক্য', type: 'textarea', rows: 2, placeholder: 'অতএব, মহোদয়ের নিকট বিনীত প্রার্থনা...' },
+          { id: 'senderLabel', label: 'বিনীত নিবেদক', placeholder: 'বিনীত নিবেদক,' },
+          { id: 'senderName', label: 'আপনার নাম', placeholder: 'মামুন মিয়া' },
+          { id: 'senderInfo', label: 'পদবি / ঠিকানা / মোবাইল', type: 'textarea', rows: 2, placeholder: 'গ্রামঃ তেতৈশ্বর, শাহরাস্তি, চাঁদপুর\nমোবাইল: ০১৭০০-০০০০০০' }
+        ],
+        sampleData: {
+          appDate: '২০ ডিসেম্বর, ২০২৬',
+          recipient: 'বরাবর,\nচেয়ারম্যান / ব্যবস্থাপক',
+          institution: 'পূর্ব চিতোষী ইউনিয়ন পরিষদ\nশাহরাস্তি, চাঁদপুর।',
+          subject: 'জরুরি প্রত্যয়নপত্র পাওয়ার জন্য আবেদন।',
+          salutation: 'মহোদয়,',
+          bodyText: 'যথাবিহিত সম্মান প্রদর্শন পূর্বক বিনীত নিবেদন এই যে, আমি আপনার ইউনিয়নের একজন স্থায়ী বাসিন্দা। আমার দাপ্তরিক ও ব্যক্তিগত কাজের প্রয়োজনে একটি চারিত্রিক ও নাগরিকত্ব প্রত্যয়নপত্রের বিশেষ প্রয়োজন। আমি সবসময় আইন-শৃঙ্খলা মেনে চলি এবং আমার বিরুদ্ধে কোনো প্রকার অভিযোগ নেই।',
+          closingLine: 'অতএব, মহোদয়ের নিকট বিনীত প্রার্থনা এই যে, আমাকে একটি প্রত্যয়নপত্র প্রদান করে বাধিত করবেন।',
+          senderLabel: 'বিনীত নিবেদক,',
+          senderName: 'মামুন মিয়া',
+          senderInfo: 'গ্রামঃ তেতৈশ্বর, ডাকঘরঃ কাদরা\nউপজেলাঃ শাহরাস্তি, জেলাঃ চাঁদপুর।'
+        }
+      },
+
+      custom: {
+        title: 'কাস্টম ফরম্যাট (নিজের মতো)',
+        defaultWatermark: false,
+        fields: [
+          { id: 'topTag', label: 'উপরের ডানদিকের কোড / তারিখ', placeholder: 'তারিখ: ২০-১২-২০২৬' },
+          { id: 'mainTitle', label: 'প্রধান শিরোনাম', placeholder: 'প্রতিষ্ঠানের নাম / ডকুমেন্ট টাইটেল' },
+          { id: 'subTitle', label: 'উপ-শিরোনাম', placeholder: 'ঠিকানা বা সংক্ষিপ্ত বিবরণ' },
+          { id: 'headerInfo', label: 'হেডার তথ্য (একাধিক লাইন)', type: 'textarea', rows: 3, placeholder: 'ক্রমিক নং: ০১\nপ্রাপক: ...' },
+          { id: 'bodyContent', label: 'মূল লেখা / বিবরণ', type: 'textarea', rows: 7, placeholder: 'এখানে আপনার প্রয়োজনীয় তথ্য লিখুন...' },
+          { id: 'leftFooter', label: 'বাম স্বাক্ষর / নোট', placeholder: 'প্রস্তুতকারীর স্বাক্ষর' },
+          { id: 'rightFooter', label: 'ডান স্বাক্ষর / অনুমোদন', placeholder: 'কর্তৃপক্ষের স্বাক্ষর ও সীল' }
+        ],
+        sampleData: {
+          topTag: 'তারিখ: ২০-১২-২০২৬',
+          mainTitle: 'আমার কাস্টম ডকুমেন্ট শিরোনাম',
+          subTitle: 'ঠিকানা: ঢাকা, বাংলাদেশ | মোবাইল: ০১৭০০-০০০০০০',
+          headerInfo: 'ক্রমিক নং: ২০২৬/০১\nবিষয়: নিজস্ব ফরম্যাটে তৈরি ডকুমেন্ট\nপ্রাপক: সংশ্লিষ্ট কর্তৃপক্ষ',
+          bodyContent: 'এই কাস্টম ফরম্যাটটি ব্যবহার করে আপনি যেকোনো নোটিশ, প্রত্যয়নপত্র, চুক্তিপত্র অথবা সাধারণ চিঠি নিজের মতো করে সাজিয়ে নিতে পারবেন। বামপাশের ফর্মে যেকোনো লেখা পরিবর্তন করলে ডানপাশের A4 পেজে সাথে সাথেই আপডেট হয়ে যাবে।\n\nলেখা শেষ হলে উপরের বাটন থেকে সরাসরি PDF প্রিন্ট অথবা Word (.doc) ফাইল হিসেবে ডাউনলোড করে নিতে পারবেন।',
+          leftFooter: 'প্রস্তুতকারীর স্বাক্ষর',
+          rightFooter: 'কর্তৃপক্ষের স্বাক্ষর ও সীল'
+        }
+      }
+    };
+
+    // Current runtime state
+    let currentTemplateKey = 'birth';
+    const formState = {
+      birth: { ...TEMPLATES.birth.sampleData },
+      application: { ...TEMPLATES.application.sampleData },
+      custom: { ...TEMPLATES.custom.sampleData }
+    };
+
+    // DOM References
+    const dynamicForm = document.getElementById('dynamicForm');
+    const a4Sheet = document.getElementById('a4Sheet');
+    const fontSelect = document.getElementById('fontSelect');
+    const watermarkToggle = document.getElementById('watermarkToggle');
+    const watermarkOpacity = document.getElementById('watermarkOpacity');
+    const opacityValue = document.getElementById('opacityValue');
+    const formPanelTitle = document.getElementById('formPanelTitle');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-2');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    // Safe HTML Escape
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function nl2br(str) {
+      return esc(str).replace(/\n/g, '<br>');
+    }
+
+    // Build Form Inputs for Current Template
+    function renderForm() {
+      const tpl = TEMPLATES[currentTemplateKey];
+      const data = formState[currentTemplateKey];
+      formPanelTitle.textContent = tpl.title;
+
+      let html = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">';
+      tpl.fields.forEach(field => {
+        const spanClass = field.half ? 'col-span-1' : 'col-span-1 sm:col-span-2';
+        const val = esc(data[field.id] || '');
+        if (field.type === 'textarea') {
+          html += `
+            <div class="${spanClass}">
+              <label for="f_${field.id}" class="block text-xs font-semibold text-slate-700 mb-1">${field.label}</label>
+              <textarea id="f_${field.id}" data-field="${field.id}" rows="${field.rows || 4}" placeholder="${esc(field.placeholder)}"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none transition resize-y">${val}</textarea>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="${spanClass}">
+              <label for="f_${field.id}" class="block text-xs font-semibold text-slate-700 mb-1">${field.label}</label>
+              <input id="f_${field.id}" data-field="${field.id}" type="text" value="${val}" placeholder="${esc(field.placeholder)}"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none transition">
+            </div>
+          `;
+        }
+      });
+      html += '</div>';
+      dynamicForm.innerHTML = html;
+
+      // Bind live input listeners
+      dynamicForm.querySelectorAll('[data-field]').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const key = e.target.getAttribute('data-field');
+          formState[currentTemplateKey][key] = e.target.value;
+          renderPreview();
+        });
+      });
+    }
+
+    // Build 17-digit boxed HTML for Birth Registration Number
+    function renderDigitBoxes(rawStr) {
+      const chars = Array.from(String(rawStr || '').trim());
+      // Pad to 17 boxes so layout remains crisp
+      const total = Math.max(17, chars.length);
+      let out = '';
+      for (let i = 0; i < total; i++) {
+        const ch = chars[i] ? esc(chars[i]) : '&nbsp;';
+        out += `<span class="digit-box">${ch}</span>`;
+      }
+      return out;
+    }
+
+    // Render Real-Time A4 Document Preview
+    function renderPreview() {
+      const fontFamily = fontSelect.value;
+      const showWm = watermarkToggle.checked;
+      const wmAlpha = (Number(watermarkOpacity.value) / 100).toFixed(2);
+      const data = formState[currentTemplateKey];
+
+      a4Sheet.style.fontFamily = fontFamily;
+
+      const wmHtml = showWm
+        ? `<div class="watermark-layer" style="opacity: ${wmAlpha};">${GUILLOCHE_SVG}</div>`
+        : '';
+
+      if (currentTemplateKey === 'birth') {
+        a4Sheet.innerHTML = `
+          <div class="doc-frame">
+            ${wmHtml}
+            <div class="doc-content-layer">
+              <!-- Top Form Code -->
+              <div style="text-align: right; font-size: 12px; margin-bottom: 6px;">${esc(data.formCode)}</div>
+
+              <!-- Header Block -->
+              <div style="text-align: center; line-height: 1.45; margin-bottom: 18px;">
+                <div style="font-size: 26px; font-weight: 700; letter-spacing: 0.2px;">${esc(data.govHeader)}</div>
+                <div style="font-size: 17px; font-weight: 600;">${esc(data.officeTitle)}</div>
+                <div style="font-size: 15px; font-weight: 500;">${esc(data.unionName)}</div>
+                <div style="font-size: 14px;">${esc(data.locationLine)}</div>
+                <div style="font-size: 23px; font-weight: 700; margin-top: 6px;">${esc(data.docTitle)}</div>
+                <div style="font-size: 12px; margin-top: 2px;">${esc(data.ruleLine)}</div>
+                <div style="font-size: 12px;">${esc(data.subRuleLine)}</div>
+              </div>
+
+              <!-- Main Certificate Details Table -->
+              <table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.95; color: #222222;">
+                <tr>
+                  <td colspan="2" style="padding: 4px 0;">
+                    <span>নিবন্ধন বহি নং</span>
+                    <span class="book-box" style="margin-left: 8px;">${esc(data.bookNo) || '&nbsp;'}</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="width: 52%; padding: 5px 0;">নিবন্ধনের তারিখ: <span>${esc(data.regDate)}</span></td>
+                  <td style="width: 48%; padding: 5px 0;">সনদ ইস্যুর তারিখ: <span>${esc(data.issueDate)}</span></td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="padding: 8px 0;">
+                    <span style="margin-right: 6px;">জন্ম নিবন্ধন নম্বর:*</span>
+                    <span style="display: inline-flex; flex-wrap: nowrap; vertical-align: middle;">${renderDigitBoxes(data.regNumber)}</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="padding: 6px 0;">নাম: <span style="font-weight: 500;">${esc(data.personName)}</span></td>
+                </tr>
+                <tr>
+                  <td style="padding: 5px 0;">জন্ম তারিখ: ${esc(data.dob)}</td>
+                  <td style="padding: 5px 0;">লিঙ্গ: ${esc(data.gender)}</td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="padding: 0 0 8px 72px;">${esc(data.dobWords)}</td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="padding: 5px 0 0 0;">জন্ম স্থান: <span style="margin-left: 10px;">${esc(data.birthPlace1)}</span></td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="padding: 0 0 8px 72px;">${esc(data.birthPlace2)}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0;">পিতার নাম: ${esc(data.fatherName)}</td>
+                  <td style="padding: 6px 0;">জাতীয়তা: ${esc(data.fatherNat)}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0;">মাতার নাম: ${esc(data.motherName)}</td>
+                  <td style="padding: 6px 0;">জাতীয়তা: ${esc(data.motherNat)}</td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="padding: 6px 0 0 0;">স্থায়ী ঠিকানা: ${esc(data.permAddr1)}</td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="padding: 0 0 6px 82px;">${esc(data.permAddr2)}</td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- Footer Signature & Seal Area -->
+            <div class="doc-content-layer" style="margin-top: 40px;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 36px;">
+                <tr>
+                  <td style="width: 50%; text-align: left;">${esc(data.leftSig)}</td>
+                  <td style="width: 50%; text-align: right;">${esc(data.rightSig)}</td>
+                </tr>
+              </table>
+              <div style="text-align: center; font-size: 13px; margin-bottom: 10px;">${esc(data.sealLabel)}</div>
+              <div style="border-top: 1px dashed #333333; padding-top: 6px; text-align: center; font-size: 11px;">
+                ${esc(data.footnote)}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (currentTemplateKey === 'application') {
+        a4Sheet.innerHTML = `
+          <div class="doc-frame" style="padding: 16mm 15mm;">
+            ${wmHtml}
+            <div class="doc-content-layer" style="font-size: 14.5px; line-height: 1.9;">
+              <div style="margin-bottom: 18px;">তারিখ: ${esc(data.appDate)}</div>
+              <div style="margin-bottom: 4px;">${nl2br(data.recipient)}</div>
+              <div style="margin-bottom: 20px;">${nl2br(data.institution)}</div>
+              <div style="font-weight: 700; margin-bottom: 18px;">বিষয়: ${esc(data.subject)}</div>
+              <div style="margin-bottom: 8px;">${esc(data.salutation)}</div>
+              <div style="text-align: justify; margin-bottom: 16px;">${nl2br(data.bodyText)}</div>
+              <div style="text-align: justify; margin-bottom: 36px;">${nl2br(data.closingLine)}</div>
+
+              <div style="margin-top: 28px;">
+                <div>${esc(data.senderLabel)}</div>
+                <div style="margin-top: 28px; font-weight: 700;">${esc(data.senderName)}</div>
+                <div style="font-size: 13.5px;">${nl2br(data.senderInfo)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        a4Sheet.innerHTML = `
+          <div class="doc-frame" style="padding: 14mm;">
+            ${wmHtml}
+            <div class="doc-content-layer">
+              <div style="text-align: right; font-size: 12.5px; margin-bottom: 10px;">${esc(data.topTag)}</div>
+              <div style="text-align: center; border-bottom: 1.5px solid #333333; padding-bottom: 12px; margin-bottom: 20px;">
+                <div style="font-size: 24px; font-weight: 700;">${esc(data.mainTitle)}</div>
+                <div style="font-size: 13.5px; margin-top: 4px;">${esc(data.subTitle)}</div>
+              </div>
+              <div style="font-size: 14px; line-height: 1.85; margin-bottom: 18px;">
+                ${nl2br(data.headerInfo)}
+              </div>
+              <div style="font-size: 14.5px; line-height: 1.9; text-align: justify;">
+                ${nl2br(data.bodyContent)}
+              </div>
+            </div>
+            <div class="doc-content-layer" style="margin-top: 40px; border-top: 1px dashed #666666; padding-top: 14px;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
+                <tr>
+                  <td style="width: 50%; text-align: left;">${esc(data.leftFooter)}</td>
+                  <td style="width: 50%; text-align: right;">${esc(data.rightFooter)}</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Export Current Document as Microsoft Word (.doc) file
+    function exportToWord() {
+      const selectedOption = fontSelect.options[fontSelect.selectedIndex];
+      const docFontName = selectedOption.getAttribute('data-doc-font') || 'Kalpurush';
+      const data = formState[currentTemplateKey];
+      let innerDocHtml = '';
+
+      if (currentTemplateKey === 'birth') {
+        const digitCells = Array.from(String(data.regNumber || '').trim())
+          .concat(Array(17).fill(''))
+          .slice(0, 17)
+          .map(ch => `<td style="border:1px solid #333333; width:18px; height:22px; text-align:center; font-size:12px; font-weight:bold;">${ch ? esc(ch) : '&nbsp;'}</td>`)
+          .join('');
+
+        innerDocHtml = `
+          <div style="border:1.5px solid #333333; padding:20px 26px;">
+            <p style="text-align:right; font-size:11pt; margin:0 0 6pt 0;">${esc(data.formCode)}</p>
+            <div style="text-align:center; line-height:1.35; margin-bottom:14pt;">
+              <p style="font-size:20pt; font-weight:bold; margin:0;">${esc(data.govHeader)}</p>
+              <p style="font-size:14pt; font-weight:bold; margin:2pt 0 0 0;">${esc(data.officeTitle)}</p>
+              <p style="font-size:13pt; margin:2pt 0 0 0;">${esc(data.unionName)}</p>
+              <p style="font-size:12pt; margin:2pt 0 0 0;">${esc(data.locationLine)}</p>
+              <p style="font-size:18pt; font-weight:bold; margin:6pt 0 0 0;">${esc(data.docTitle)}</p>
+              <p style="font-size:10pt; margin:2pt 0 0 0;">${esc(data.ruleLine)}</p>
+              <p style="font-size:10pt; margin:0;">${esc(data.subRuleLine)}</p>
+            </div>
+            <table style="width:100%; border-collapse:collapse; font-size:12pt; line-height:1.8;">
+              <tr>
+                <td colspan="2" style="padding:4pt 0;">নিবন্ধন বহি নং &nbsp;<span style="border:1px solid #333333; padding:1px 8px; font-weight:bold;">${esc(data.bookNo) || '&nbsp;'}</span></td>
+              </tr>
+              <tr>
+                <td style="width:52%; padding:4pt 0;">নিবন্ধনের তারিখ: ${esc(data.regDate)}</td>
+                <td style="width:48%; padding:4pt 0;">সনদ ইস্যুর তারিখ: ${esc(data.issueDate)}</td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:6pt 0;">
+                  <table style="border-collapse:collapse;">
+                    <tr>
+                      <td style="padding-right:6px; font-size:12pt;">জন্ম নিবন্ধন নম্বর:*</td>
+                      ${digitCells}
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr><td colspan="2" style="padding:5pt 0;">নাম: <b>${esc(data.personName)}</b></td></tr>
+              <tr>
+                <td style="padding:4pt 0;">জন্ম তারিখ: ${esc(data.dob)}</td>
+                <td style="padding:4pt 0;">লিঙ্গ: ${esc(data.gender)}</td>
+              </tr>
+              <tr><td colspan="2" style="padding:0 0 6pt 56pt;">${esc(data.dobWords)}</td></tr>
+              <tr><td colspan="2" style="padding:4pt 0 0 0;">জন্ম স্থান: &nbsp;${esc(data.birthPlace1)}</td></tr>
+              <tr><td colspan="2" style="padding:0 0 6pt 56pt;">${esc(data.birthPlace2)}</td></tr>
+              <tr>
+                <td style="padding:5pt 0;">পিতার নাম: ${esc(data.fatherName)}</td>
+                <td style="padding:5pt 0;">জাতীয়তা: ${esc(data.fatherNat)}</td>
+              </tr>
+              <tr>
+                <td style="padding:5pt 0;">মাতার নাম: ${esc(data.motherName)}</td>
+                <td style="padding:5pt 0;">জাতীয়তা: ${esc(data.motherNat)}</td>
+              </tr>
+              <tr><td colspan="2" style="padding:5pt 0 0 0;">স্থায়ী ঠিকানা: ${esc(data.permAddr1)}</td></tr>
+              <tr><td colspan="2" style="padding:0 0 6pt 66pt;">${esc(data.permAddr2)}</td></tr>
+            </table>
+            <br><br>
+            <table style="width:100%; border-collapse:collapse; font-size:11.5pt; margin-top:26pt;">
+              <tr>
+                <td style="width:50%; text-align:left;">${esc(data.leftSig)}</td>
+                <td style="width:50%; text-align:right;">${esc(data.rightSig)}</td>
+              </tr>
+            </table>
+            <p style="text-align:center; font-size:11pt; margin:24pt 0 6pt 0;">${esc(data.sealLabel)}</p>
+            <hr style="border:none; border-top:1px dashed #333333;">
+            <p style="text-align:center; font-size:9.5pt; margin:4pt 0 0 0;">${esc(data.footnote)}</p>
+          </div>
+        `;
+      } else if (currentTemplateKey === 'application') {
+        innerDocHtml = `
+          <div style="border:1.5px solid #333333; padding:32px; font-size:12pt; line-height:1.8;">
+            <p>তারিখ: ${esc(data.appDate)}</p>
+            <p>${nl2br(data.recipient)}</p>
+            <p>${nl2br(data.institution)}</p>
+            <p style="font-weight:bold;">বিষয়: ${esc(data.subject)}</p>
+            <p>${esc(data.salutation)}</p>
+            <p style="text-align:justify;">${nl2br(data.bodyText)}</p>
+            <p style="text-align:justify;">${nl2br(data.closingLine)}</p>
+            <br>
+            <p>${esc(data.senderLabel)}</p>
+            <br>
+            <p style="font-weight:bold; margin-bottom:2pt;">${esc(data.senderName)}</p>
+            <p style="margin-top:0;">${nl2br(data.senderInfo)}</p>
+          </div>
+        `;
+      } else {
+        innerDocHtml = `
+          <div style="border:1.5px solid #333333; padding:28px; font-size:12pt; line-height:1.8;">
+            <p style="text-align:right; font-size:11pt;">${esc(data.topTag)}</p>
+            <div style="text-align:center; border-bottom:1.5px solid #333333; padding-bottom:10px; margin-bottom:16px;">
+              <p style="font-size:18pt; font-weight:bold; margin:0;">${esc(data.mainTitle)}</p>
+              <p style="font-size:11.5pt; margin:4pt 0 0 0;">${esc(data.subTitle)}</p>
+            </div>
+            <p>${nl2br(data.headerInfo)}</p>
+            <p style="text-align:justify;">${nl2br(data.bodyContent)}</p>
+            <br><br>
+            <table style="width:100%; border-collapse:collapse; border-top:1px dashed #666666; padding-top:8px;">
+              <tr>
+                <td style="width:50%; text-align:left; padding-top:8px;">${esc(data.leftFooter)}</td>
+                <td style="width:50%; text-align:right; padding-top:8px;">${esc(data.rightFooter)}</td>
+              </tr>
+            </table>
+          </div>
+        `;
+      }
+
+      const wordDocument = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8">
+          <title>${esc(TEMPLATES[currentTemplateKey].title)}</title>
+          <style>
+            @page { size: A4; margin: 12mm; }
+            body { font-family: '${docFontName}', 'Noto Sans Bengali', sans-serif; color: #222222; }
+            table, p, div, td { font-family: '${docFontName}', 'Noto Sans Bengali', sans-serif; }
+          </style>
+        </head>
+        <body>
+          ${innerDocHtml}
+        </body>
+        </html>
+      `;
+
+      // Prepend UTF-8 BOM for proper Bangla character display in MS Word
+      const blob = new Blob(['\ufeff', wordDocument], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bangla_document_${currentTemplateKey}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Word ফাইল ডাউনলোড হয়েছে (${docFontName})`);
+    }
+
+    // Tab Switching Logic
+    document.querySelectorAll('.template-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const nextKey = tab.getAttribute('data-template');
+        if (!TEMPLATES[nextKey]) return;
+        currentTemplateKey = nextKey;
+
+        // Update active tab styling
+        document.querySelectorAll('.template-tab').forEach(t => {
+          t.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+          t.classList.add('text-slate-600', 'hover:bg-slate-200/70');
+        });
+        tab.classList.remove('text-slate-600', 'hover:bg-slate-200/70');
+        tab.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+
+        watermarkToggle.checked = TEMPLATES[nextKey].defaultWatermark;
+        renderForm();
+        renderPreview();
+      });
+    });
+
+    // Control Event Listeners
+    fontSelect.addEventListener('change', () => {
+      renderPreview();
+      const name = fontSelect.options[fontSelect.selectedIndex].getAttribute('data-doc-font');
+      showToast(`ফন্ট পরিবর্তন হয়েছে: ${name}`);
+    });
+
+    watermarkToggle.addEventListener('change', renderPreview);
+    watermarkOpacity.addEventListener('input', () => {
+      opacityValue.textContent = `${watermarkOpacity.value}%`;
+      renderPreview();
+    });
+
+    document.getElementById('sampleBtn').addEventListener('click', () => {
+      formState[currentTemplateKey] = { ...TEMPLATES[currentTemplateKey].sampleData };
+      renderForm();
+      renderPreview();
+      showToast('স্যাম্পল ডাটা লোড হয়েছে');
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      const empty = {};
+      TEMPLATES[currentTemplateKey].fields.forEach(f => { empty[f.id] = ''; });
+      formState[currentTemplateKey] = empty;
+      renderForm();
+      renderPreview();
+      showToast('সব তথ্য পরিষ্কার করা হয়েছে');
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('exportWordBtn').addEventListener('click', exportToWord);
+
+    // Initial Render
+    renderForm();
+    renderPreview();
+  </script>
+</body>
+</html>
